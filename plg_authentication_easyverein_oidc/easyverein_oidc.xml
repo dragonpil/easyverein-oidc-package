@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="authentication" method="upgrade">
+    <name>PLG_AUTHENTICATION_EASYVEREIN_OIDC</name>
+    <author>Robert Banniza</author>
+    <version>1.5.0</version>
+    <description>PLG_AUTHENTICATION_EASYVEREIN_OIDC_XML_DESCRIPTION</description>
+    <namespace path="src">Ilarp\Plugin\Authentication\EasyvereinOidc</namespace>
+    <files>
+        <folder plugin="easyverein_oidc">services</folder>
+        <folder>src</folder>
+    </files>
+    <languages>
+        <language tag="de-DE">language/de-DE/plg_authentication_easyverein_oidc.sys.ini</language>
+        <language tag="en-GB">language/en-GB/plg_authentication_easyverein_oidc.sys.ini</language>
+        <language tag="it-IT">language/it-IT/plg_authentication_easyverein_oidc.sys.ini</language>
+        <language tag="fr-FR">language/fr-FR/plg_authentication_easyverein_oidc.sys.ini</language>
+        <language tag="es-ES">language/es-ES/plg_authentication_easyverein_oidc.sys.ini</language>
+    </languages>
+</extension>

@@ -1,0 +1,99 @@
+name: Lint, test and package
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.3'
+          extensions: simplexml
+          coverage: none
+      - name: Check PHP syntax
+        run: find . -path './.git' -prune -o -path './build/dist' -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Check JavaScript and shell syntax
+        run: |
+          node --check tests/group_fields_test.js
+          bash -n build/build_package.sh
+          sh -n tests/run_group_fields.sh
+      - name: Check XML syntax
+        run: find . -path './.git' -prune -o -path './build/dist' -prune -o -name '*.xml' -print0 | xargs -0 -n1 php -r 'if (simplexml_load_file($argv[1]) === false) { exit(1); }' --
+
+  test:
+    needs: lint
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.3', '8.4', '8.5', '8.6']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: zip, simplexml, dom
+          coverage: none
+      - name: Run PHP tests
+        run: for file in tests/*_test.php; do php "$file"; done
+      - name: Run JavaScript tests
+        run: sh tests/run_group_fields.sh
+
+  release:
+    needs: test
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/heads/pre-release/'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.3'
+          extensions: zip, simplexml
+          coverage: none
+      - name: Build release
+        id: package
+        run: |
+          base="$(php -r 'echo trim(file_get_contents("VERSION"));')"
+          if [[ "$GITHUB_REF" == refs/heads/master ]]; then
+            version="$base"
+            prerelease=false
+          else
+            version="${base}-rc.${GITHUB_RUN_NUMBER}"
+            prerelease=true
+          fi
+          bash build/build_package.sh "$version"
+          echo "path=build/dist/pkg_easyverein_oidc-${version}.zip" >> "$GITHUB_OUTPUT"
+          echo "tag=v${version}" >> "$GITHUB_OUTPUT"
+          echo "prerelease=${prerelease}" >> "$GITHUB_OUTPUT"
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.package.outputs.tag }}
+          PACKAGE_PATH: ${{ steps.package.outputs.path }}
+          PRERELEASE: ${{ steps.package.outputs.prerelease }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/$RELEASE_TAG" >/dev/null; then
+            echo "Tag $RELEASE_TAG already exists; refusing to overwrite it." >&2
+            exit 1
+          else
+            status=$?
+            if [[ "$status" -ne 2 ]]; then
+              exit "$status"
+            fi
+          fi
+          git push origin "$GITHUB_SHA:refs/tags/$RELEASE_TAG"
+          if [[ "$PRERELEASE" == true ]]; then
+            gh release create "$RELEASE_TAG" "$PACKAGE_PATH" --verify-tag --generate-notes --prerelease
+          else
+            gh release create "$RELEASE_TAG" "$PACKAGE_PATH" --verify-tag --generate-notes
+          fi

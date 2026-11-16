@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="package" method="upgrade" version="5.0">
+    <name>PKG_EASYVEREIN_OIDC</name>
+    <author>Robert Banniza</author>
+    <version>1.5.0</version>
+    <description>EasyVerein OIDC package for Joomla 5 and 6 (component, authentication plugin and login modules).</description>
+
+    <packagename>easyverein_oidc</packagename>
+
+    <files>
+        <file type="component" id="com_easyverein_oidc">com_easyverein_oidc.zip</file>
+        <file type="module" id="mod_easyverein_oidc_login" client="site">mod_easyverein_oidc_login.zip</file>
+        <file type="module" id="mod_easyverein_oidc_admin" client="administrator">mod_easyverein_oidc_admin.zip</file>
+        <file type="plugin" id="easyverein_oidc" group="authentication">plg_authentication_easyverein_oidc.zip</file>
+    </files>
+
+    <languages>
+        <language tag="en-GB">language/en-GB/en-GB.pkg_easyverein_oidc.ini</language>
+        <language tag="it-IT">language/it-IT/it-IT.pkg_easyverein_oidc.ini</language>
+        <language tag="fr-FR">language/fr-FR/fr-FR.pkg_easyverein_oidc.ini</language>
+        <language tag="es-ES">language/es-ES/es-ES.pkg_easyverein_oidc.ini</language>
+        <language tag="en-GB">language/en-GB/en-GB.pkg_easyverein_oidc.sys.ini</language>
+        <language tag="it-IT">language/it-IT/it-IT.pkg_easyverein_oidc.sys.ini</language>
+        <language tag="fr-FR">language/fr-FR/fr-FR.pkg_easyverein_oidc.sys.ini</language>
+        <language tag="es-ES">language/es-ES/es-ES.pkg_easyverein_oidc.sys.ini</language>
+        <language tag="de-DE">language/de-DE/de-DE.pkg_easyverein_oidc.ini</language>
+        <language tag="de-DE">language/de-DE/de-DE.pkg_easyverein_oidc.sys.ini</language>
+    </languages>
+</extension>

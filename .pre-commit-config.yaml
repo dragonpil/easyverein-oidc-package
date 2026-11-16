@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: translate
+        name: Translate Joomla language files
+        entry: php scripts/translate.php
+        language: system
+        pass_filenames: false
+        files: '(^|/)language/.*\.ini$'

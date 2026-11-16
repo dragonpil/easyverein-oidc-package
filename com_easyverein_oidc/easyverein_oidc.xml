@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+    <name>COM_EASYVEREIN_OIDC</name>
+    <author>Robert Banniza</author>
+    <version>1.5.0</version>
+    <description>COM_EASYVEREIN_OIDC_XML_DESCRIPTION</description>
+    <namespace path="src">Ilarp\Component\EasyvereinOidc</namespace>
+    <scriptfile>script.php</scriptfile>
+
+    <administration>
+        <menu link="option=com_easyverein_oidc">COM_EASYVEREIN_OIDC</menu>
+        <files folder="administrator">
+            <filename>easyverein_oidc.php</filename>
+            <filename>config.xml</filename>
+            <folder>services</folder>
+            <folder>src</folder>
+            <folder>language</folder>
+        </files>
+        <languages folder="administrator/language">
+            <language tag="en-GB">en-GB/en-GB.com_easyverein_oidc.ini</language>
+            <language tag="it-IT">it-IT/it-IT.com_easyverein_oidc.ini</language>
+            <language tag="fr-FR">fr-FR/fr-FR.com_easyverein_oidc.ini</language>
+            <language tag="es-ES">es-ES/es-ES.com_easyverein_oidc.ini</language>
+            <language tag="en-GB">en-GB/en-GB.com_easyverein_oidc.sys.ini</language>
+            <language tag="it-IT">it-IT/it-IT.com_easyverein_oidc.sys.ini</language>
+            <language tag="fr-FR">fr-FR/fr-FR.com_easyverein_oidc.sys.ini</language>
+            <language tag="es-ES">es-ES/es-ES.com_easyverein_oidc.sys.ini</language>
+            <language tag="de-DE">de-DE/de-DE.com_easyverein_oidc.ini</language>
+            <language tag="de-DE">de-DE/de-DE.com_easyverein_oidc.sys.ini</language>
+        </languages>
+    </administration>
+
+    <files folder="site">
+        <filename>easyverein_oidc.php</filename>
+        <folder>services</folder>
+        <folder>src</folder>
+        <folder>language</folder>
+    </files>
+
+    <languages folder="site/language">
+        <language tag="en-GB">en-GB/en-GB.com_easyverein_oidc.ini</language>
+        <language tag="it-IT">it-IT/it-IT.com_easyverein_oidc.ini</language>
+        <language tag="fr-FR">fr-FR/fr-FR.com_easyverein_oidc.ini</language>
+        <language tag="es-ES">es-ES/es-ES.com_easyverein_oidc.ini</language>
+        <language tag="de-DE">de-DE/de-DE.com_easyverein_oidc.ini</language>
+    </languages>
+
+    <config>
+        <fields name="params" addfieldprefix="Ilarp\Component\EasyvereinOidc\Administrator\Field">
+            <fieldset name="basic" label="COM_EASYVEREIN_OIDC_FIELDSET_BASIC">
+                <field name="openid_configuration_url" type="url" label="COM_EASYVEREIN_OIDC_OPENID_CONFIGURATION_URL" required="true" default="https://easyverein.com/oauth2/.well-known/openid-configuration" />
+                <field name="client_id" type="text" label="COM_EASYVEREIN_OIDC_CLIENT_ID" required="true" />
+                <field name="client_secret" type="password" label="COM_EASYVEREIN_OIDC_CLIENT_SECRET" required="true" filter="raw" maxlength="4096" />
+                <field name="token_auth_method" type="list" label="COM_EASYVEREIN_OIDC_TOKEN_AUTH_METHOD" description="COM_EASYVEREIN_OIDC_TOKEN_AUTH_METHOD_DESC" default="client_secret_post">
+                    <option value="client_secret_post">client_secret_post</option>
+                    <option value="client_secret_basic">client_secret_basic</option>
+                </field>
+            <field name="computed_redirect_uri" type="computedredirect" label="COM_EASYVEREIN_OIDC_REDIRECT_URI" description="COM_EASYVEREIN_OIDC_REDIRECT_URI_DESC" />
+                <field name="computed_admin_redirect_uri" type="computedredirect" client="administrator" label="COM_EASYVEREIN_OIDC_ADMIN_REDIRECT_URI" description="COM_EASYVEREIN_OIDC_ADMIN_REDIRECT_URI_DESC" />
+                <field name="post_logout_redirect_uri" type="url" label="COM_EASYVEREIN_OIDC_POST_LOGOUT_REDIRECT_URI" />
+                <field name="scopes" type="text" label="COM_EASYVEREIN_OIDC_SCOPES" default="openid profile myself custom" />
+                <field name="auth_prompt" type="list" label="COM_EASYVEREIN_OIDC_AUTH_PROMPT" default="">
+                    <option value="">COM_EASYVEREIN_OIDC_AUTH_PROMPT_DEFAULT</option>
+                    <option value="login">COM_EASYVEREIN_OIDC_AUTH_PROMPT_LOGIN</option>
+                    <option value="select_account">COM_EASYVEREIN_OIDC_AUTH_PROMPT_SELECT_ACCOUNT</option>
+                </field>
+            </fieldset>
+
+            <fieldset name="mapping" label="COM_EASYVEREIN_OIDC_FIELDSET_MAPPING">
+                <field name="claim_map_json" type="claimmappingbuilder" label="COM_EASYVEREIN_OIDC_CLAIM_MAP_JSON" default='{"username":"username|preferred_username|sub","name":"name|given_name family_name|myself.name","nickname":"","email":"email|myself.primary_email","external_id":"","avatar":"picture|profile.picture|myself.profile_picture"}' />
+                <field name="groups_claim_paths" type="groupclaimpaths" label="COM_EASYVEREIN_OIDC_GROUPS_CLAIM_PATHS" filter="raw" default="mitgliedschaftsgruppen,groups,myself.member_groups,myself.mitgliedschaftsgruppen,myself.groups" />
+                <field name="group_map_json" type="groupmappingbuilder" label="COM_EASYVEREIN_OIDC_GROUP_MAP_JSON" filter="raw" default='{}' />
+                <field name="preserve_unmanaged_groups" type="radio" label="COM_EASYVEREIN_OIDC_PRESERVE_UNMANAGED_GROUPS" default="1" class="btn-group btn-group-yesno">
+                    <option value="1">JYES</option>
+                    <option value="0">JNO</option>
+                </field>
+            </fieldset>
+
+            <fieldset name="profile" label="COM_EASYVEREIN_OIDC_FIELDSET_PROFILE">
+                <field name="sync_avatar" type="radio" label="COM_EASYVEREIN_OIDC_SYNC_AVATAR" default="1" class="btn-group btn-group-yesno">
+                    <option value="1">JYES</option>
+                    <option value="0">JNO</option>
+                </field>
+                <field name="avatar_directory" type="text" label="COM_EASYVEREIN_OIDC_AVATAR_DIRECTORY" default="images/easyverein-avatars" />
+                <field name="default_new_user_groups" type="usergrouplist" label="COM_EASYVEREIN_OIDC_DEFAULT_NEW_USER_GROUPS" multiple="true" default="[2]" />
+            </fieldset>
+        </fields>
+    </config>
+</extension>
