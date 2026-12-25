@@ -61,6 +61,7 @@ namespace Ilarp\Component\EasyvereinOidc\Site\Service {
 namespace {
     define('_JEXEC', 1);
     define('JPATH_ADMINISTRATOR', '/admin');
+    require __DIR__ . '/../com_easyverein_oidc/site/src/Service/RedirectUri.php';
     require __DIR__ . '/../mod_easyverein_oidc_admin/helper.php';
 
     function checkAdmin(bool $value, string $message): void {

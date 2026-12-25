@@ -34,7 +34,8 @@ Wichtige Backend-Felder (Komponente -> Optionen):
 - OpenID Configuration URL
 - Client ID
 - Client Secret
-- Redirect URI (z. B. https://example.tld/index.php?option=com_easyverein_oidc&task=auth.callback)
+- Redirect URIs fuer Frontend-Login, Backend-Login und Claim-Test. Alle drei
+  angezeigten URIs beim EasyVerein-OIDC-Client registrieren.
 - Scopes: openid profile myself custom
 
 2. Claim and Group Mapping
@@ -313,9 +314,10 @@ Installation in Joomla:
 - Fuer den Backend-Login unter System -> Administrator-Module ein Modul
   "EasyVerein OIDC Backend-Anmeldung" erstellen, auf Position `login` veroeffentlichen
   und fuer Gaeste zugaenglich machen. Das normale Joomla-Anmeldeformular bleibt.
-- Die in den Komponentenoptionen angezeigte Backend-Redirect-URI exakt zusaetzlich
-  beim EasyVerein-OIDC-Client registrieren. Die Anzeige unterstuetzt Joomla in
-  Unterverzeichnissen; die URI des Claim-Tests bleibt davon unabhaengig.
+- Die drei in den Komponentenoptionen angezeigten Redirect-URIs exakt beim
+  EasyVerein-OIDC-Client registrieren. Die Anzeige unterstuetzt Joomla in
+  Unterverzeichnissen und zeigt auch eine bestehende Frontend-URI aus einer
+  aelteren Konfiguration an.
 - Unter Claim- und Gruppen-Mapping eine EasyVerein-Gruppe auf eine Joomla-Gruppe
   mit dem globalen Recht `core.login.admin` oder `core.admin` abbilden. Nur eine
   aktuell passende Zuordnung berechtigt zum EasyVerein-Backend-Login; lokal erhaltene

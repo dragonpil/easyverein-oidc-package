@@ -43,6 +43,7 @@ namespace {
     define('_JEXEC', 1);
     require __DIR__ . '/../com_easyverein_oidc/site/src/Service/Pkce.php';
     require __DIR__ . '/../com_easyverein_oidc/site/src/Service/TokenRequest.php';
+    require __DIR__ . '/../com_easyverein_oidc/site/src/Service/RedirectUri.php';
     require __DIR__ . '/../com_easyverein_oidc/site/src/Service/OidcService.php';
     require __DIR__ . '/../plg_authentication_easyverein_oidc/src/Extension/EasyvereinOidc.php';
 

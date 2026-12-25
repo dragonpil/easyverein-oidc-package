@@ -102,6 +102,9 @@ try {
             if ($nested->open($nestedPath) !== true) {
                 throw new RuntimeException('Invalid extension archive: ' . $archive);
             }
+            if ($archive === 'com_easyverein_oidc.zip' && $nested->locateName('site/src/Service/RedirectUri.php') === false) {
+                throw new RuntimeException('Redirect URI service missing from component archive.');
+            }
             $xml = $nested->getFromName($manifest);
             if ($xml === false) {
                 throw new RuntimeException('Extension manifest missing: ' . $manifest);
