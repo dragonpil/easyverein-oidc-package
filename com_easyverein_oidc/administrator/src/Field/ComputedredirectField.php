@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 namespace Ilarp\Component\EasyvereinOidc\Administrator\Field;
 
+use Ilarp\Component\EasyvereinOidc\Site\Service\RedirectUri;
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Form\Field\TextField;
-use Joomla\CMS\Uri\Uri;
 
 defined('_JEXEC') or die;
 
@@ -15,26 +16,13 @@ final class ComputedredirectField extends TextField
 
     protected function getInput(): string
     {
-        $root = rtrim(Uri::root(), '/');
-        $root = preg_replace('#/administrator$#', '', $root);
-        $path = (string) $this->element['client'] === 'administrator'
-            ? '/administrator/index.php?option=com_ajax&module=easyverein_oidc_admin&format=raw&flow=callback'
-            : '/index.php?option=com_easyverein_oidc&task=auth.callback';
-        $value = is_string($root) && $root !== '' ? $root . $path : ltrim($path, '/');
-
-        $this->value = $value;
-
-        $attributes = [
-            'readonly' => 'readonly',
-            'disabled' => 'disabled',
-            'class' => 'readonly',
-        ];
-
-        $htmlAttributes = '';
-        foreach ($attributes as $key => $attributeValue) {
-            $htmlAttributes .= ' ' . $key . '="' . htmlspecialchars($attributeValue, ENT_QUOTES, 'UTF-8') . '"';
-        }
-
-        return '<input type="text" value="' . htmlspecialchars($value, ENT_QUOTES, 'UTF-8') . '"' . $htmlAttributes . ' />';
+        $value = match ((string) $this->element['client']) {
+            'administrator' => RedirectUri::administrator(),
+            'claim-test' => RedirectUri::claimTest(),
+            default => RedirectUri::frontend(ComponentHelper::getParams('com_easyverein_oidc')),
+        };
+        return '<output id="' . htmlspecialchars($this->id, ENT_QUOTES, 'UTF-8')
+            . '" class="d-block fs-5 text-break user-select-all" dir="ltr">'
+            . htmlspecialchars($value, ENT_QUOTES, 'UTF-8') . '</output>';
     }
 }

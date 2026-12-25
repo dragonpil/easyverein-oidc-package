@@ -5,6 +5,7 @@ declare(strict_types=1);
 defined('_JEXEC') or die;
 
 use Ilarp\Component\EasyvereinOidc\Site\Service\OidcService;
+use Ilarp\Component\EasyvereinOidc\Site\Service\RedirectUri;
 use Ilarp\Component\EasyvereinOidc\Site\Service\UserSyncService;
 use Joomla\CMS\Access\Access;
 use Joomla\CMS\Component\ComponentHelper;
@@ -30,7 +31,7 @@ final class ModEasyvereinOidcAdminHelper
             }
 
             $params = ComponentHelper::getParams('com_easyverein_oidc');
-            $callback = $loginPage . '?option=com_ajax&module=easyverein_oidc_admin&format=raw&flow=callback';
+            $callback = RedirectUri::administrator();
             $oidc = new OidcService($params, $callback);
             $flow = $app->input->getCmd('flow', '');
 

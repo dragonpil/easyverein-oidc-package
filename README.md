@@ -34,7 +34,8 @@ Wichtige Backend-Felder (Komponente -> Optionen):
 - OpenID Configuration URL
 - Client ID
 - Client Secret
-- Redirect URI (z. B. https://example.tld/index.php?option=com_easyverein_oidc&task=auth.callback)
+- Redirect URIs fuer Frontend-Login, Backend-Login und Claim-Test. Alle drei
+  angezeigten URIs beim EasyVerein-OIDC-Client registrieren.
 - Scopes: openid profile myself custom
 
 2. Claim and Group Mapping
@@ -306,21 +307,46 @@ Installation oder einen echten EasyVerein-Anmeldetest.
 
 Installation in Joomla:
 - Erweiterungen -> Installieren -> Paket-ZIP hochladen
-- Unter System -> Plugins das Plugin "Authentifizierung - EasyVerein OIDC" aktivieren;
-  das Joomla-Plugin "Benutzer - Joomla" muss ebenfalls aktiviert bleiben.
-- Fuer den Frontend-Login das Modul mod_easyverein_oidc_login auf einer
-  Frontend-Position veroeffentlichen; fuer reinen Backend-Login ist dies nicht noetig.
-- Fuer den Backend-Login unter System -> Administrator-Module ein Modul
-  "EasyVerein OIDC Backend-Anmeldung" erstellen, auf Position `login` veroeffentlichen
-  und fuer Gaeste zugaenglich machen. Das normale Joomla-Anmeldeformular bleibt.
-- Die in den Komponentenoptionen angezeigte Backend-Redirect-URI exakt zusaetzlich
-  beim EasyVerein-OIDC-Client registrieren. Die Anzeige unterstuetzt Joomla in
-  Unterverzeichnissen; die URI des Claim-Tests bleibt davon unabhaengig.
-- Unter Claim- und Gruppen-Mapping eine EasyVerein-Gruppe auf eine Joomla-Gruppe
-  mit dem globalen Recht `core.login.admin` oder `core.admin` abbilden. Nur eine
-  aktuell passende Zuordnung berechtigt zum EasyVerein-Backend-Login; lokal erhaltene
-  Gruppen allein reichen dafuer nicht. Joomla prueft die effektiven Benutzerrechte
-  anschliessend zusaetzlich. Ohne passende Gruppe wird kein Benutzer synchronisiert.
+
+### Anmeldung einrichten
+
+Eine Kurzanleitung steht auch unter Komponenten -> EasyVerein OIDC -> Optionen
+im Reiter "Einrichtung". Frontend- und Backend-Anmeldung koennen unabhaengig
+voneinander eingerichtet werden.
+
+1. Unter Komponenten -> EasyVerein OIDC -> Optionen -> OIDC Verbindung die
+   OpenID-Configuration-URL, Client-ID und das Client-Secret eintragen. Die drei
+   angezeigten Redirect-URIs fuer Frontend, Backend und Claim-Test exakt beim
+   EasyVerein-OIDC-Client registrieren und speichern. Die Anzeige beruecksichtigt
+   Unterverzeichnisse und gegebenenfalls eine aeltere gespeicherte Frontend-URI.
+2. Unter Claim- und Gruppen-Mapping "Bei EasyVerein anmelden und Claims laden"
+   waehlen und das Claim-Mapping pruefen. Fuer eine Gruppen-Zuordnung den
+   passenden Gruppen-Claim-Pfad auswaehlen und unter "EasyVerein-Gruppen zu
+   Joomla-Gruppen" die gewuenschten Zuordnungen anlegen. "Nicht verwaltete
+   Joomla-Gruppen behalten" aktivieren, damit lokale Gruppen, die kein Ziel einer
+   Zuordnung sind, erhalten bleiben. Unter Profil-Synchronisierung die
+   Standardgruppen fuer neue Benutzer pruefen und speichern.
+3. Unter System -> Plugins "Authentifizierung - EasyVerein OIDC" und
+   "Benutzer - Joomla" aktivieren.
+4. **Frontend, optional:** Unter System -> Site-Module ein Modul "EasyVerein OIDC
+   Login" erstellen. Auf einer Position des Frontend-Templates veroeffentlichen,
+   den gewuenschten Menuepunkten zuweisen und fuer Gaeste und angemeldete Benutzer
+   zugaenglich machen. Button, Begruessung und Avatar lassen sich im Modul
+   konfigurieren.
+5. **Backend, optional:** Eine EasyVerein-Gruppe einer Joomla-Gruppe mit dem
+   globalen Recht `core.login.admin` oder `core.admin` zuordnen. Unter System ->
+   Administrator-Module ein Modul "EasyVerein OIDC Backend-Anmeldung" erstellen,
+   auf Position `login` veroeffentlichen und fuer Gaeste zugaenglich machen.
+   Beschriftung, Farben, Form, Schriftart und Schriftgroesse des Buttons lassen
+   sich im Modul einstellen. Fuer reinen Backend-Login ist kein Frontend-Modul noetig.
+6. Jede eingerichtete Anmeldung mit dem jeweiligen EasyVerein-Button testen.
+   Das normale Joomla-Administrator-Anmeldeformular bleibt verfuegbar. Nur eine
+   aktuell passende Gruppen-Zuordnung berechtigt zum EasyVerein-Backend-Login;
+   lokal erhaltene Gruppen allein reichen nicht. Joomla prueft die effektiven
+   Benutzerrechte anschliessend zusaetzlich. Ohne passende Backend-Gruppe wird
+   beim Backend-Login kein Benutzer synchronisiert.
+
+Weitere Hinweise:
 - Die bisherige automatische Kontozuordnung per Joomla-ID, Benutzername oder E-Mail
   gilt auch im Backend. Ein verknuepftes Konto behaelt gegebenenfalls weitere lokale
   Rechte, einschliesslich Super-User-Rechten. Verlaesslichkeit und Eindeutigkeit der

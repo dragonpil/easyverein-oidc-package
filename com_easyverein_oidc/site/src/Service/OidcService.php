@@ -6,7 +6,6 @@ namespace Ilarp\Component\EasyvereinOidc\Site\Service;
 
 use Joomla\CMS\Factory;
 use Joomla\Registry\Registry;
-use Joomla\CMS\Uri\Uri;
 
 final class OidcService
 {
@@ -191,18 +190,7 @@ final class OidcService
             return $this->redirectUri;
         }
 
-        $configured = trim((string) $this->params->get('redirect_uri', ''));
-        if ($configured !== '') {
-            return $configured;
-        }
-
-        $root = rtrim(Uri::root(), '/');
-        $root = preg_replace('#/administrator$#', '', $root);
-        if (!is_string($root) || $root === '') {
-            throw new \RuntimeException('Redirect-URI konnte nicht automatisch berechnet werden.');
-        }
-
-        return $root . '/index.php?option=com_easyverein_oidc&task=auth.callback';
+        return RedirectUri::frontend($this->params);
     }
 
     private function getRequiredParam(array $keys, string $label): string

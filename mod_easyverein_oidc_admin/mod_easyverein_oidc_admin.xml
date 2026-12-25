@@ -20,4 +20,26 @@
         <language tag="fr-FR">fr-FR/fr-FR.mod_easyverein_oidc_admin.sys.ini</language>
         <language tag="es-ES">es-ES/es-ES.mod_easyverein_oidc_admin.sys.ini</language>
     </languages>
+    <config>
+        <fields name="params">
+            <fieldset name="basic" label="MOD_EASYVEREIN_OIDC_LOGIN_FIELDSET_BASIC">
+                <field name="login_label" type="text" label="MOD_EASYVEREIN_OIDC_LOGIN_LABEL" hint="MOD_EASYVEREIN_OIDC_ADMIN_LOGIN" />
+                <field name="button_color" type="color" label="MOD_EASYVEREIN_OIDC_BUTTON_COLOR" default="#0d6efd" />
+                <field name="button_text_color" type="color" label="MOD_EASYVEREIN_OIDC_BUTTON_TEXT_COLOR" default="#ffffff" />
+                <field name="button_hover_color" type="color" label="MOD_EASYVEREIN_OIDC_BUTTON_HOVER_COLOR" default="#0b5ed7" />
+                <field name="button_shape" type="list" label="MOD_EASYVEREIN_OIDC_BUTTON_SHAPE" default="rounded">
+                    <option value="square">MOD_EASYVEREIN_OIDC_BUTTON_SHAPE_SQUARE</option>
+                    <option value="rounded">MOD_EASYVEREIN_OIDC_BUTTON_SHAPE_ROUNDED</option>
+                    <option value="pill">MOD_EASYVEREIN_OIDC_BUTTON_SHAPE_PILL</option>
+                </field>
+                <field name="button_font" type="list" label="MOD_EASYVEREIN_OIDC_BUTTON_FONT" default="system">
+                    <option value="system">MOD_EASYVEREIN_OIDC_BUTTON_FONT_SYSTEM</option>
+                    <option value="sans-serif">MOD_EASYVEREIN_OIDC_BUTTON_FONT_SANS</option>
+                    <option value="serif">MOD_EASYVEREIN_OIDC_BUTTON_FONT_SERIF</option>
+                    <option value="monospace">MOD_EASYVEREIN_OIDC_BUTTON_FONT_MONOSPACE</option>
+                </field>
+                <field name="button_font_size" type="text" label="MOD_EASYVEREIN_OIDC_BUTTON_FONT_SIZE" description="MOD_EASYVEREIN_OIDC_ADMIN_FONT_SIZE_DESC" default="1rem" pattern="([0-9]+(\.[0-9]+)?|\.[0-9]+)(px|em|rem|%)" />
+            </fieldset>
+        </fields>
+    </config>
 </extension>

@@ -28,6 +28,7 @@ namespace Joomla\CMS\Session {
     class Session {
         public static bool $valid = true;
         public static function checkToken($method) { return self::$valid && $method === 'get'; }
+        public static function getFormToken() { return 'test_token'; }
     }
 }
 namespace Joomla\CMS\Uri {
@@ -61,10 +62,47 @@ namespace Ilarp\Component\EasyvereinOidc\Site\Service {
 namespace {
     define('_JEXEC', 1);
     define('JPATH_ADMINISTRATOR', '/admin');
+    require __DIR__ . '/../com_easyverein_oidc/site/src/Service/RedirectUri.php';
     require __DIR__ . '/../mod_easyverein_oidc_admin/helper.php';
 
     function checkAdmin(bool $value, string $message): void {
         if (!$value) { throw new \RuntimeException($message); }
+    }
+
+    function renderAdminModule(array $settings): string {
+        $params = new class($settings) {
+            public function __construct(private array $values) {}
+            public function get($name, $default = null) { return $this->values[$name] ?? $default; }
+        };
+        ob_start();
+        include __DIR__ . '/../mod_easyverein_oidc_admin/mod_easyverein_oidc_admin.php';
+        return (string) ob_get_clean();
+    }
+
+    $module = renderAdminModule([]);
+    checkAdmin(str_contains($module, 'MOD_EASYVEREIN_OIDC_ADMIN_LOGIN'), 'default label remains translated');
+    checkAdmin(str_contains($module, 'flow=login&amp;test_token=1'), 'styled button retains login URL and CSRF token');
+    checkAdmin(str_contains($module, 'background-color:#0d6efd') && str_contains($module, 'font-size:1rem'), 'existing module has usable default design');
+    $custom = renderAdminModule([
+        'login_label' => 'Login <Team>',
+        'button_color' => '#123456',
+        'button_text_color' => '#abc',
+        'button_hover_color' => '#654321',
+        'button_shape' => 'pill',
+        'button_font' => 'serif',
+        'button_font_size' => '1.25rem',
+    ]);
+    foreach (['Login &lt;Team&gt;', 'background-color:#123456', 'color:#abc', '--easyverein-admin-hover:#654321', 'border-radius:999px', 'font-family:serif', 'font-size:1.25rem'] as $expected) {
+        checkAdmin(str_contains($custom, $expected), 'custom button renders ' . $expected);
+    }
+    checkAdmin(str_contains($custom, 'var(--easyverein-admin-hover)'), 'hover colour uses each button instance setting');
+    $invalid = renderAdminModule(['button_color' => '#fff;display:none', 'button_font_size' => '1px;display:none']);
+    checkAdmin(!str_contains($invalid, 'display:none'), 'invalid CSS values cannot inject declarations');
+    checkAdmin(str_contains($invalid, 'background-color:#0d6efd') && str_contains($invalid, 'font-size:1rem'), 'invalid values use safe defaults');
+
+    $manifest = simplexml_load_file(__DIR__ . '/../mod_easyverein_oidc_admin/mod_easyverein_oidc_admin.xml');
+    foreach (['login_label', 'button_color', 'button_text_color', 'button_hover_color', 'button_shape', 'button_font', 'button_font_size'] as $field) {
+        checkAdmin(count($manifest->xpath('//field[@name="' . $field . '"]')) === 1, 'module exposes ' . $field);
     }
 
     $app = new class {

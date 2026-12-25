@@ -7,12 +7,12 @@ namespace Ilarp\Component\EasyvereinOidc\Administrator\Controller;
 use Ilarp\Component\EasyvereinOidc\Site\Service\ClaimMerger;
 use Ilarp\Component\EasyvereinOidc\Site\Service\OidcService;
 use Ilarp\Component\EasyvereinOidc\Site\Service\Pkce;
+use Ilarp\Component\EasyvereinOidc\Site\Service\RedirectUri;
 use Ilarp\Component\EasyvereinOidc\Site\Service\TokenRequest;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Session\Session;
-use Joomla\CMS\Uri\Uri;
 
 \defined('_JEXEC') or die;
 
@@ -281,12 +281,7 @@ final class MappingController extends BaseController
 
     private function adminCallbackUri(): string
     {
-        $root = rtrim(Uri::root(), '/');
-        if (!str_ends_with($root, '/administrator')) {
-            $root .= '/administrator';
-        }
-
-        return $root . '/index.php?option=com_easyverein_oidc&task=mapping.callback';
+        return RedirectUri::claimTest();
     }
 
     private function fetchJson(string $url, array $headers = []): array

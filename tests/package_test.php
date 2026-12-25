@@ -68,7 +68,20 @@ $extensions = [
     'mod_easyverein_oidc_admin.zip' => 'mod_easyverein_oidc_admin.xml',
     'plg_authentication_easyverein_oidc.zip' => 'easyverein_oidc.xml',
 ];
+
 try {
+    $moduleManifest = simplexml_load_file($root . '/mod_easyverein_oidc_admin/mod_easyverein_oidc_admin.xml');
+    $descriptionKey = (string) $moduleManifest->description;
+    foreach (['en-GB', 'de-DE', 'it-IT', 'fr-FR', 'es-ES'] as $locale) {
+        $basePath = $root . '/mod_easyverein_oidc_admin/language/' . $locale . '/' . $locale . '.mod_easyverein_oidc_admin';
+        $runtime = parse_ini_file($basePath . '.ini', false, INI_SCANNER_RAW);
+        $system = parse_ini_file($basePath . '.sys.ini', false, INI_SCANNER_RAW);
+        if (!is_array($runtime) || !is_array($system) || empty($runtime[$descriptionKey])
+            || ($system[$descriptionKey] ?? null) !== $runtime[$descriptionKey]) {
+            throw new RuntimeException('Administrator module description missing or inconsistent for ' . $locale);
+        }
+    }
+
     foreach (['--snapshot' => $base . '-SNAPSHOT', $base => $base, $base . '-rc.1' => $base . '-rc.1'] as $argument => $version) {
         if (runBuild($argument, $directory) !== 0) {
             throw new RuntimeException('Build failed: ' . $version);
@@ -101,6 +114,9 @@ try {
             $nested = new ZipArchive();
             if ($nested->open($nestedPath) !== true) {
                 throw new RuntimeException('Invalid extension archive: ' . $archive);
+            }
+            if ($archive === 'com_easyverein_oidc.zip' && $nested->locateName('site/src/Service/RedirectUri.php') === false) {
+                throw new RuntimeException('Redirect URI service missing from component archive.');
             }
             $xml = $nested->getFromName($manifest);
             if ($xml === false) {
