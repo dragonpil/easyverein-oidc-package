@@ -41,6 +41,49 @@ function checkManifest(string $xml, string $version): void
     if ((string) $manifest->author !== 'Robert Banniza') {
         throw new RuntimeException('Incorrect extension author.');
     }
+    if ((string) $manifest->license !== 'GPL-3.0-or-later'
+        || !str_contains((string) $manifest->copyright, 'Robert Banniza')) {
+        throw new RuntimeException('Missing extension license or copyright.');
+    }
+}
+
+function runUpdateBuild(string $version, string $directory, bool $expectSuccess): void
+{
+    global $root;
+    $process = proc_open(['php', $root . '/build/build_update.php', $version, $directory], [
+        0 => ['pipe', 'r'],
+        1 => ['pipe', 'w'],
+        2 => ['pipe', 'w'],
+    ], $pipes);
+    if (!is_resource($process)) {
+        throw new RuntimeException('Unable to start update metadata build.');
+    }
+    fclose($pipes[0]);
+    $stdout = stream_get_contents($pipes[1]);
+    $stderr = stream_get_contents($pipes[2]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    $status = proc_close($process);
+    if (($status === 0) !== $expectSuccess) {
+        throw new RuntimeException("Unexpected update metadata build result: $stdout $stderr");
+    }
+}
+
+function checkPackagedNotices(ZipArchive $archive): void
+{
+    for ($index = 0; $index < $archive->numFiles; $index++) {
+        $name = $archive->getNameIndex($index);
+        if ($name === false || !preg_match('/\.(php|xml|ini)$/', $name)) {
+            continue;
+        }
+        $content = $archive->getFromIndex($index);
+        if (!is_string($content) || !str_contains($content, 'SPDX-License-Identifier: GPL-3.0-or-later')) {
+            throw new RuntimeException('Missing license notice in ' . $name);
+        }
+        if (str_ends_with($name, '.php') && !str_contains($content, "defined('_JEXEC')")) {
+            throw new RuntimeException('Missing Joomla access guard in ' . $name);
+        }
+    }
 }
 
 function checkLanguageEntries(ZipArchive $archive, string $xml): void
@@ -70,6 +113,7 @@ $extensions = [
 ];
 
 try {
+    runUpdateBuild($base, $directory, false);
     $moduleManifest = simplexml_load_file($root . '/mod_easyverein_oidc_admin/mod_easyverein_oidc_admin.xml');
     $descriptionKey = (string) $moduleManifest->description;
     foreach (['en-GB', 'de-DE', 'it-IT', 'fr-FR', 'es-ES'] as $locale) {
@@ -97,6 +141,14 @@ try {
         }
         checkManifest($xml, $version);
         checkLanguageEntries($package, $xml);
+        checkPackagedNotices($package);
+        if ($package->getFromName('LICENSE.txt') !== file_get_contents($root . '/LICENSE')) {
+            throw new RuntimeException('Package does not contain the full license.');
+        }
+        $packageManifest = simplexml_load_string($xml);
+        if ((string) $packageManifest->updateservers->server !== 'https://github.com/dragonpil/easyverein-oidc-package/releases/latest/download/update.xml') {
+            throw new RuntimeException('Package update server is missing.');
+        }
         foreach (['en-GB/en-GB.pkg_easyverein_oidc.ini', 'en-GB/en-GB.pkg_easyverein_oidc.sys.ini', 'de-DE/de-DE.pkg_easyverein_oidc.ini', 'de-DE/de-DE.pkg_easyverein_oidc.sys.ini'] as $language) {
             if ($package->locateName('language/' . $language) === false) {
                 throw new RuntimeException('Package language file missing: ' . $language);
@@ -124,10 +176,44 @@ try {
             }
             checkManifest($xml, $version);
             checkLanguageEntries($nested, $xml);
+            checkPackagedNotices($nested);
             $nested->close();
             unlink($nestedPath);
         }
         $package->close();
+        if ($argument === $base) {
+            runUpdateBuild($version, $directory, true);
+            $update = simplexml_load_file($directory . '/update.xml');
+            $expectedUrl = 'https://github.com/dragonpil/easyverein-oidc-package/releases/download/v' . $version . '/pkg_easyverein_oidc-' . $version . '.zip';
+            $releaseUrl = 'https://github.com/dragonpil/easyverein-oidc-package/releases/tag/v' . $version;
+            if ($update === false || (string) $update->update->version !== $version
+                || (string) $update->update->element !== 'pkg_easyverein_oidc'
+                || (string) $update->update->type !== 'package'
+                || (string) $update->update->client !== 'site'
+                || (string) $update->update->infourl !== $releaseUrl
+                || (string) $update->update->downloads->downloadurl !== $expectedUrl
+                || (string) $update->update->downloads->downloadurl['type'] !== 'full'
+                || (string) $update->update->downloads->downloadurl['format'] !== 'zip'
+                || (string) $update->update->tags->tag !== 'stable'
+                || (string) $update->update->php_minimum !== '8.1') {
+                throw new RuntimeException('Incorrect stable update metadata.');
+            }
+            $platform = $update->update->targetplatform;
+            if ((string) $platform['name'] !== 'joomla') {
+                throw new RuntimeException('Incorrect update target platform.');
+            }
+            $pattern = '/^' . (string) $platform['version'] . '/';
+            foreach (['5.0.0' => 1, '5.12.0' => 1, '6.0.0' => 1, '6.12.0' => 1, '4.4.0' => 0, '7.0.0' => 0] as $joomla => $expected) {
+                if (preg_match($pattern, $joomla) !== $expected) {
+                    throw new RuntimeException('Incorrect Joomla update target for ' . $joomla);
+                }
+            }
+        }
+    }
+    $stableUpdate = file_get_contents($directory . '/update.xml');
+    runUpdateBuild($base . '-rc.1', $directory, false);
+    if (file_get_contents($directory . '/update.xml') !== $stableUpdate) {
+        throw new RuntimeException('Prerelease must not replace stable update metadata.');
     }
     foreach (['999999.0.0', '../invalid'] as $invalid) {
         if (runBuild($invalid, $directory) === 0) {

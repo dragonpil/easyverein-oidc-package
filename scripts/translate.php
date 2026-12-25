@@ -213,7 +213,12 @@ function synchronizeTranslations(string $root, callable $translate): array
                 }
             }
             if ($needsTranslation !== []) {
-                $output = '';
+                $headerPath = is_file($target) ? $target : $sourcePath;
+                $headerContent = file_get_contents($headerPath);
+                if ($headerContent === false || preg_match('/\A(?:[ \t]*;[^\r\n]*(?:\r?\n|\z)|[ \t]*\r?\n)*/', $headerContent, $header) !== 1) {
+                    throw new RuntimeException('Unable to read catalog header: ' . $headerPath);
+                }
+                $output = $header[0];
                 foreach ($values as $key => $value) {
                     if (str_contains($value, '"') || str_contains($value, "\n") || str_contains($value, "\r")) {
                         throw new RuntimeException('Invalid language value: ' . $target . ' / ' . $key);

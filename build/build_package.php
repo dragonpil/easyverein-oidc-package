@@ -94,6 +94,9 @@ try {
     if (!$zip->addFromString('pkg_easyverein_oidc.xml', manifestWithVersion($root . '/build/pkg_easyverein_oidc.xml', $version))) {
         throw new RuntimeException('Unable to add package manifest.');
     }
+    if (!$zip->addFile($root . '/LICENSE', 'LICENSE.txt')) {
+        throw new RuntimeException('Unable to add package license.');
+    }
     foreach ($temporary as $name => $path) {
         if (!$zip->addFile($path, $name)) {
             throw new RuntimeException('Unable to add extension archive: ' . $name);

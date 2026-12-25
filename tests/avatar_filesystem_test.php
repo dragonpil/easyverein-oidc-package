@@ -26,6 +26,7 @@ namespace Ilarp\Component\EasyvereinOidc\Site\Service {
     function curl_close($handle) {}
 }
 namespace {
+    define('_JEXEC', 1);
     define('JPATH_ROOT', '/joomla');
     require __DIR__ . '/../com_easyverein_oidc/site/src/Service/UserSyncService.php';
 

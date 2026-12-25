@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Robert Banniza; SPDX-License-Identifier: GPL-3.0-or-later -->
 <config>
     <fields addfieldprefix="Ilarp\Component\EasyvereinOidc\Administrator\Field">
         <fieldset name="basic" label="COM_EASYVEREIN_OIDC_FIELDSET_BASIC">

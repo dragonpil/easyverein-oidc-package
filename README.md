@@ -8,6 +8,15 @@ claims. Local Joomla groups that are not mapped can be preserved.
 
 Author and maintainer: **Robert Banniza**
 
+## License
+
+Copyright (C) 2026 Robert Banniza. This project is licensed under the
+[GNU General Public License, version 3 or later](LICENSE). Commercial use is
+permitted under the same license. When distributing the extension or a
+modified version, comply with the GPL's source-code and license requirements
+and retain applicable copyright notices. The GPL does not require contributors
+to submit changes back to this project.
+
 Contents:
 - Component: com_easyverein_oidc
 - Module: mod_easyverein_oidc_login
@@ -131,8 +140,10 @@ Development and build:
 - The base version is specified exclusively in `VERSION`. Change and commit
   that file for the next version. The build writes it into all five manifests
   in the ZIP; the source manifests are templates and are not changed.
-- For local release builds: `bash build/build_package.sh 1.0.1` or
-  `bash build/build_package.sh 1.0.1-rc.1`. The base version must match `VERSION`.
+- For local release builds: `bash build/build_package.sh 1.1.0` or
+  `bash build/build_package.sh 1.1.0-rc.1`. The base version must match `VERSION`.
+  After building a stable ZIP, generate its Joomla update metadata with
+  `php build/build_update.php 1.1.0`.
 - Run tests:
   `for file in tests/*_test.php; do php "$file" || exit 1; done` and
   `sh tests/run_group_fields.sh`.
@@ -150,6 +161,10 @@ GitHub Actions:
   base-version tag, e.g. `v1.0.0`. Before each such push, `VERSION` must be
   increased: an existing tag causes an error and is not modified. Manually
   pushed tags do not trigger publication.
+- Stable releases also publish `update.xml` for Joomla's package update server.
+  The package manifest points to the latest stable release; prereleases are not
+  advertised to Joomla. Existing installations of versions without an update
+  server need a manual upgrade before they can use automatic update discovery.
 - The release job creates the tag for the tested commit and requires
   `contents: write` for both the tag and the release. GitHub Actions must have
   write access to the repository; tag rules may need to allow the Actions token.
@@ -209,8 +224,9 @@ GitHub Actions:
 - Do not commit credentials, tokens, personal data, production claims,
   organization-specific group mappings or generated files from `build/dist/`.
   Make examples clearly identifiable as such.
-- No license file is currently provided. Clarify the licensing terms with the
-  maintainer before contributing externally or reusing the project.
+- Contributions must be eligible for distribution under GPL-3.0-or-later.
+  By submitting a contribution, confirm that you have the right to license it
+  under those terms and retain any applicable third-party notices.
 
 ### Automatic translations with DeepL
 

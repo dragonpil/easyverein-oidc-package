@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Robert Banniza; SPDX-License-Identifier: GPL-3.0-or-later -->
 <extension type="package" method="upgrade" version="5.0">
     <name>PKG_EASYVEREIN_OIDC</name>
     <author>Robert Banniza</author>
+    <copyright>Copyright (C) 2026 Robert Banniza</copyright>
+    <license>GPL-3.0-or-later</license>
     <version>1.0.0</version>
     <description>EasyVerein OIDC package for Joomla 5 and 6 (component, authentication plugin and login modules).</description>
 
     <packagename>easyverein_oidc</packagename>
+
+    <updateservers>
+        <server type="extension" name="EasyVerein OIDC Updates">https://github.com/dragonpil/easyverein-oidc-package/releases/latest/download/update.xml</server>
+    </updateservers>
 
     <files>
         <file type="component" id="com_easyverein_oidc">com_easyverein_oidc.zip</file>

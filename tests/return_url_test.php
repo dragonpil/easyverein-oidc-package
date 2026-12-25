@@ -81,6 +81,7 @@ namespace {
     use Joomla\CMS\Factory;
     use Joomla\CMS\Uri\Uri;
 
+    define('_JEXEC', 1);
     define('JPATH_SITE', '/joomla');
     require __DIR__ . '/../com_easyverein_oidc/site/src/Service/ProfileSyncException.php';
     require __DIR__ . '/../com_easyverein_oidc/site/src/Service/ReturnUrl.php';

@@ -110,6 +110,7 @@ namespace {
     use Joomla\CMS\User\User;
     use Joomla\Registry\Registry;
 
+    define('_JEXEC', 1);
     require __DIR__ . '/../com_easyverein_oidc/site/src/Service/ProfileSyncException.php';
     require __DIR__ . '/../com_easyverein_oidc/site/src/Service/ProfileFieldSync.php';
 

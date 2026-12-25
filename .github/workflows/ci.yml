@@ -72,6 +72,9 @@ jobs:
             prerelease=true
           fi
           bash build/build_package.sh "$version"
+          if [[ "$prerelease" == false ]]; then
+            php build/build_update.php "$version"
+          fi
           echo "path=build/dist/pkg_easyverein_oidc-${version}.zip" >> "$GITHUB_OUTPUT"
           echo "tag=v${version}" >> "$GITHUB_OUTPUT"
           echo "prerelease=${prerelease}" >> "$GITHUB_OUTPUT"
@@ -95,5 +98,5 @@ jobs:
           if [[ "$PRERELEASE" == true ]]; then
             gh release create "$RELEASE_TAG" "$PACKAGE_PATH" --verify-tag --generate-notes --prerelease
           else
-            gh release create "$RELEASE_TAG" "$PACKAGE_PATH" --verify-tag --generate-notes
+            gh release create "$RELEASE_TAG" "$PACKAGE_PATH" build/dist/update.xml --verify-tag --generate-notes
           fi

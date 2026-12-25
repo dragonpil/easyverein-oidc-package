@@ -2,11 +2,11 @@
     "de-DE": {
         "build/language/en-GB/en-GB.pkg_easyverein_oidc.ini": {
             "PKG_EASYVEREIN_OIDC": "e97b36cc3ea243ab699d18442f43077e66c2e0ccbec89ee990ef8a6f6d49e81d",
-            "PKG_EASYVEREIN_OIDC_XML_DESCRIPTION": "fda4ffe76004409fdf5b607a3b572dd73f2ea2b11cd2819f2f6b0f2d057d1aa4"
+            "PKG_EASYVEREIN_OIDC_XML_DESCRIPTION": "b634d9ccca7caea1fdb67b57ecc7fd6df19cc5aef72bedd9c383384b6ee3b808"
         },
         "build/language/en-GB/en-GB.pkg_easyverein_oidc.sys.ini": {
             "PKG_EASYVEREIN_OIDC": "e97b36cc3ea243ab699d18442f43077e66c2e0ccbec89ee990ef8a6f6d49e81d",
-            "PKG_EASYVEREIN_OIDC_XML_DESCRIPTION": "fda4ffe76004409fdf5b607a3b572dd73f2ea2b11cd2819f2f6b0f2d057d1aa4"
+            "PKG_EASYVEREIN_OIDC_XML_DESCRIPTION": "b634d9ccca7caea1fdb67b57ecc7fd6df19cc5aef72bedd9c383384b6ee3b808"
         },
         "com_easyverein_oidc/administrator/language/en-GB/en-GB.com_easyverein_oidc.ini": {
             "COM_EASYVEREIN_OIDC": "8f0a287cf53596b8f2eae2115f0bd19a9fb44c66931101239838ef45563d2356",
@@ -213,11 +213,11 @@
     "it-IT": {
         "build/language/en-GB/en-GB.pkg_easyverein_oidc.ini": {
             "PKG_EASYVEREIN_OIDC": "e97b36cc3ea243ab699d18442f43077e66c2e0ccbec89ee990ef8a6f6d49e81d",
-            "PKG_EASYVEREIN_OIDC_XML_DESCRIPTION": "fda4ffe76004409fdf5b607a3b572dd73f2ea2b11cd2819f2f6b0f2d057d1aa4"
+            "PKG_EASYVEREIN_OIDC_XML_DESCRIPTION": "b634d9ccca7caea1fdb67b57ecc7fd6df19cc5aef72bedd9c383384b6ee3b808"
         },
         "build/language/en-GB/en-GB.pkg_easyverein_oidc.sys.ini": {
             "PKG_EASYVEREIN_OIDC": "e97b36cc3ea243ab699d18442f43077e66c2e0ccbec89ee990ef8a6f6d49e81d",
-            "PKG_EASYVEREIN_OIDC_XML_DESCRIPTION": "fda4ffe76004409fdf5b607a3b572dd73f2ea2b11cd2819f2f6b0f2d057d1aa4"
+            "PKG_EASYVEREIN_OIDC_XML_DESCRIPTION": "b634d9ccca7caea1fdb67b57ecc7fd6df19cc5aef72bedd9c383384b6ee3b808"
         },
         "com_easyverein_oidc/administrator/language/en-GB/en-GB.com_easyverein_oidc.ini": {
             "COM_EASYVEREIN_OIDC": "8f0a287cf53596b8f2eae2115f0bd19a9fb44c66931101239838ef45563d2356",
@@ -424,11 +424,11 @@
     "fr-FR": {
         "build/language/en-GB/en-GB.pkg_easyverein_oidc.ini": {
             "PKG_EASYVEREIN_OIDC": "e97b36cc3ea243ab699d18442f43077e66c2e0ccbec89ee990ef8a6f6d49e81d",
-            "PKG_EASYVEREIN_OIDC_XML_DESCRIPTION": "fda4ffe76004409fdf5b607a3b572dd73f2ea2b11cd2819f2f6b0f2d057d1aa4"
+            "PKG_EASYVEREIN_OIDC_XML_DESCRIPTION": "b634d9ccca7caea1fdb67b57ecc7fd6df19cc5aef72bedd9c383384b6ee3b808"
         },
         "build/language/en-GB/en-GB.pkg_easyverein_oidc.sys.ini": {
             "PKG_EASYVEREIN_OIDC": "e97b36cc3ea243ab699d18442f43077e66c2e0ccbec89ee990ef8a6f6d49e81d",
-            "PKG_EASYVEREIN_OIDC_XML_DESCRIPTION": "fda4ffe76004409fdf5b607a3b572dd73f2ea2b11cd2819f2f6b0f2d057d1aa4"
+            "PKG_EASYVEREIN_OIDC_XML_DESCRIPTION": "b634d9ccca7caea1fdb67b57ecc7fd6df19cc5aef72bedd9c383384b6ee3b808"
         },
         "com_easyverein_oidc/administrator/language/en-GB/en-GB.com_easyverein_oidc.ini": {
             "COM_EASYVEREIN_OIDC": "8f0a287cf53596b8f2eae2115f0bd19a9fb44c66931101239838ef45563d2356",
@@ -635,11 +635,11 @@
     "es-ES": {
         "build/language/en-GB/en-GB.pkg_easyverein_oidc.ini": {
             "PKG_EASYVEREIN_OIDC": "e97b36cc3ea243ab699d18442f43077e66c2e0ccbec89ee990ef8a6f6d49e81d",
-            "PKG_EASYVEREIN_OIDC_XML_DESCRIPTION": "fda4ffe76004409fdf5b607a3b572dd73f2ea2b11cd2819f2f6b0f2d057d1aa4"
+            "PKG_EASYVEREIN_OIDC_XML_DESCRIPTION": "b634d9ccca7caea1fdb67b57ecc7fd6df19cc5aef72bedd9c383384b6ee3b808"
         },
         "build/language/en-GB/en-GB.pkg_easyverein_oidc.sys.ini": {
             "PKG_EASYVEREIN_OIDC": "e97b36cc3ea243ab699d18442f43077e66c2e0ccbec89ee990ef8a6f6d49e81d",
-            "PKG_EASYVEREIN_OIDC_XML_DESCRIPTION": "fda4ffe76004409fdf5b607a3b572dd73f2ea2b11cd2819f2f6b0f2d057d1aa4"
+            "PKG_EASYVEREIN_OIDC_XML_DESCRIPTION": "b634d9ccca7caea1fdb67b57ecc7fd6df19cc5aef72bedd9c383384b6ee3b808"
         },
         "com_easyverein_oidc/administrator/language/en-GB/en-GB.com_easyverein_oidc.ini": {
             "COM_EASYVEREIN_OIDC": "8f0a287cf53596b8f2eae2115f0bd19a9fb44c66931101239838ef45563d2356",

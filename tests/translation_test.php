@@ -52,6 +52,7 @@ try {
     checkTranslation(file_get_contents($de) === $originalGerman, 'existing German translations are preserved');
     $italian = $root . '/mod_easyverein_oidc_login/language/it-IT/it-IT.mod_easyverein_oidc_login.ini';
     checkTranslation(readCatalog($italian)['MOD_EASYVEREIN_OIDC_HELLO_NAME'] === '[IT] Hello %s', 'target locale and placeholders are preserved');
+    checkTranslation(str_contains((string) file_get_contents($italian), 'SPDX-License-Identifier: GPL-3.0-or-later'), 'generated catalog retains license notice');
     $manifest = simplexml_load_file($root . '/mod_easyverein_oidc_login/mod_easyverein_oidc_login.xml');
     checkTranslation(count($manifest->xpath('//language[@tag="it-IT"]')) === 2, 'generated catalogs are declared for Joomla');
     checkTranslation(count($manifest->xpath('//language[@tag="fr-FR"]')) === 2, 'French catalogs are declared for Joomla');
@@ -72,10 +73,12 @@ try {
     $english = $root . '/mod_easyverein_oidc_login/language/en-GB/en-GB.mod_easyverein_oidc_login.ini';
     $englishText = file_get_contents($english);
     file_put_contents($english, str_replace('="Hello %s"', '="Welcome %s"', $englishText));
+    file_put_contents($italian, "; Additional translator notice\n" . file_get_contents($italian));
     $calls = [];
     synchronizeTranslations($root, $fake);
     checkTranslation(count($calls) === 4, 'changed source is translated once for each target language');
     checkTranslation(readCatalog($italian)['MOD_EASYVEREIN_OIDC_HELLO_NAME'] === '[IT] Welcome %s', 'changed source updates its translation');
+    checkTranslation(str_contains((string) file_get_contents($italian), '; Additional translator notice'), 'existing catalog notices are preserved');
     checkTranslation(readCatalog($de)['MOD_EASYVEREIN_OIDC_LOGOUT'] === readCatalogFromString($originalGerman)['MOD_EASYVEREIN_OIDC_LOGOUT'], 'unrelated manual translation is preserved');
 
     $state = file_get_contents($root . '/.translation-sources.json');

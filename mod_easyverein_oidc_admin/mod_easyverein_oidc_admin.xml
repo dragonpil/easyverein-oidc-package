@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Robert Banniza; SPDX-License-Identifier: GPL-3.0-or-later -->
 <extension type="module" client="administrator" method="upgrade">
     <name>MOD_EASYVEREIN_OIDC_ADMIN</name>
     <author>Robert Banniza</author>
+    <copyright>Copyright (C) 2026 Robert Banniza</copyright>
+    <license>GPL-3.0-or-later</license>
     <version>1.0.0</version>
     <description>MOD_EASYVEREIN_OIDC_ADMIN_DESCRIPTION</description>
     <files>

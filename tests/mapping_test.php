@@ -15,6 +15,7 @@ namespace Joomla\CMS\User {
 }
 
 namespace {
+    define('_JEXEC', 1);
     require __DIR__ . '/../com_easyverein_oidc/site/src/Service/UserSyncService.php';
 
     function checkMapping(bool $value, string $message): void

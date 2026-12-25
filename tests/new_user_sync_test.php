@@ -70,6 +70,7 @@ namespace Joomla\CMS\User {
     }
 }
 namespace {
+    define('_JEXEC', 1);
     require __DIR__ . '/../com_easyverein_oidc/site/src/Service/UserSyncService.php';
     $service = new \Ilarp\Component\EasyvereinOidc\Site\Service\UserSyncService(new \Joomla\Registry\Registry());
     $user = $service->sync(['username' => 'member', 'email' => 'member@example.invalid', 'groups' => ['team']]);
