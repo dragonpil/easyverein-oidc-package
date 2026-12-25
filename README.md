@@ -133,8 +133,8 @@ Entwicklung und Build:
   diese Datei aendern und committen. Beim Build wird sie in alle fuenf Manifeste
   der ZIP-Datei geschrieben; die Quell-Manifeste dienen als Vorlagen und werden
   dabei nicht veraendert.
-- Fuer lokale Release-Builds: `bash build/build_package.sh 1.5.0` oder
-  `bash build/build_package.sh 1.5.0-rc.1`. Die Basisversion muss jeweils mit
+- Fuer lokale Release-Builds: `bash build/build_package.sh 1.0.0` oder
+  `bash build/build_package.sh 1.0.0-rc.1`. Die Basisversion muss jeweils mit
   `VERSION` uebereinstimmen.
 - Tests ausfuehren:
   `for file in tests/*_test.php; do php "$file" || exit 1; done` und
@@ -148,9 +148,9 @@ GitHub Actions:
   verwenden PHP 8.1, 8.3, 8.4, 8.5 und 8.6 und ersetzen keinen Test in Joomla selbst.
 - Ein erfolgreicher Push auf `pre-release/**`, z. B. `pre-release/staging`,
   erstellt ein GitHub-Prerelease mit ZIP und einem automatisch nummerierten Tag,
-  z. B. `v1.5.0-rc.42`. Die Nummer ist die GitHub-Actions-Laufnummer.
+  z. B. `v1.0.0-rc.42`. Die Nummer ist die GitHub-Actions-Laufnummer.
 - Ein erfolgreicher Push auf `master` erstellt ein regulaeres Release mit ZIP und
-  dem Tag zur Basisversion, z. B. `v1.5.0`. Vor jedem solchen Push muss `VERSION`
+  dem Tag zur Basisversion, z. B. `v1.0.0`. Vor jedem solchen Push muss `VERSION`
   erhoeht werden: Ein bereits vorhandenes Tag fuehrt zu einem Fehler und wird nicht
   veraendert. Manuell gepushte Tags loesen keine Veroeffentlichung aus.
 - Der Release-Job erstellt das Tag fuer den getesteten Commit und benoetigt dafuer
@@ -334,7 +334,7 @@ Installation in Joomla:
   Konflikten bleibt der vorhandene flache Wert aktiv. Anschliessend die Optionen pruefen.
 - Der Claim-Test verwendet gespeicherte Komponentenoptionen. Ungespeicherte Aenderungen
   gehen beim Starten des Test-Logins verloren.
-- Bis Version 1.3.2 begrenzte Joomla das Client-Secret-Feld standardmaessig auf
+- In frueheren Entwicklungsstaenden begrenzte Joomla das Client-Secret-Feld auf
   99 Zeichen. Nach dem Upgrade ein laengeres Secret erneut vollstaendig eintragen
   und speichern; ein zuvor gekuerzt gespeicherter Wert wird nicht wiederhergestellt.
 - Frontend und Claim-Test nutzen PKCE S256 und die gespeicherte Tokenendpoint-

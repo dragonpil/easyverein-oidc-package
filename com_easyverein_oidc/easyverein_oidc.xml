@@ -2,7 +2,7 @@
 <extension type="component" method="upgrade">
     <name>COM_EASYVEREIN_OIDC</name>
     <author>Robert Banniza</author>
-    <version>1.5.0</version>
+    <version>1.0.0</version>
     <description>COM_EASYVEREIN_OIDC_XML_DESCRIPTION</description>
     <namespace path="src">Ilarp\Component\EasyvereinOidc</namespace>
     <scriptfile>script.php</scriptfile>

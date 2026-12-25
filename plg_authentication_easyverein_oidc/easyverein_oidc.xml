@@ -2,7 +2,7 @@
 <extension type="plugin" group="authentication" method="upgrade">
     <name>PLG_AUTHENTICATION_EASYVEREIN_OIDC</name>
     <author>Robert Banniza</author>
-    <version>1.5.0</version>
+    <version>1.0.0</version>
     <description>PLG_AUTHENTICATION_EASYVEREIN_OIDC_XML_DESCRIPTION</description>
     <namespace path="src">Ilarp\Plugin\Authentication\EasyvereinOidc</namespace>
     <files>

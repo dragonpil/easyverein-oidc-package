@@ -2,7 +2,7 @@
 <extension type="module" client="administrator" method="upgrade">
     <name>MOD_EASYVEREIN_OIDC_ADMIN</name>
     <author>Robert Banniza</author>
-    <version>1.5.0</version>
+    <version>1.0.0</version>
     <description>MOD_EASYVEREIN_OIDC_ADMIN_DESCRIPTION</description>
     <files>
         <filename module="mod_easyverein_oidc_admin">mod_easyverein_oidc_admin.php</filename>

@@ -2,7 +2,7 @@
 <extension type="package" method="upgrade" version="5.0">
     <name>PKG_EASYVEREIN_OIDC</name>
     <author>Robert Banniza</author>
-    <version>1.5.0</version>
+    <version>1.0.0</version>
     <description>EasyVerein OIDC package for Joomla 5 and 6 (component, authentication plugin and login modules).</description>
 
     <packagename>easyverein_oidc</packagename>
