@@ -1,46 +1,45 @@
-# EasyVerein OIDC fuer Joomla 6
+# EasyVerein OIDC for Joomla 6
 
-Dieses Joomla-Erweiterungspaket verbindet Joomla 6 mit EasyVerein als
-OpenID-Connect-Anbieter und ist abwaertskompatibel mit Joomla 5.
-Es ermoeglicht die Anmeldung im Frontend
-und optional im Administratorbereich. Benutzer, Gruppen und ausgewaehlte
-Profildaten koennen anhand konfigurierbarer EasyVerein-Claims synchronisiert
-werden. Lokale, nicht zugeordnete Joomla-Gruppen koennen erhalten bleiben.
+This Joomla extension package connects Joomla 6 to EasyVerein as an
+OpenID Connect provider and is backward-compatible with Joomla 5.
+It supports frontend login and optional administrator login. Users, groups
+and selected profile data can be synchronized using configurable EasyVerein
+claims. Local Joomla groups that are not mapped can be preserved.
 
-Autor und Maintainer: **Robert Banniza**
+Author and maintainer: **Robert Banniza**
 
-Inhalt:
-- Komponente: com_easyverein_oidc
-- Modul: mod_easyverein_oidc_login
-- Administrator-Modul: mod_easyverein_oidc_admin
-- Authentifizierungs-Plugin: authentication/easyverein_oidc
+Contents:
+- Component: com_easyverein_oidc
+- Module: mod_easyverein_oidc_login
+- Administrator module: mod_easyverein_oidc_admin
+- Authentication plugin: authentication/easyverein_oidc
 - Package: pkg_easyverein_oidc
 
 Features:
-- OpenID Connect Login gegen EasyVerein
-- Scope-Konfiguration (z. B. openid profile myself custom)
-- Claim-Mapping auf Joomla-Benutzerfelder
-- Gruppen-Synchronisierung mit Mapping von EasyVerein-Gruppen auf Joomla-Gruppen
-- Option, nicht verwaltete Joomla-Gruppen zu behalten
-- Avatar-Synchronisierung aus dem Claim picture
-- Frontend-Modul mit Login-Button, Begruessung und optionalem Avatar
-- Separates Backend-Modul fuer den Login auf der Joomla-Administratorseite
-- Sprachdateien fuer Deutsch, Englisch, Italienisch, Franzoesisch und Spanisch
-- Entwickelt fuer Joomla 6 und abwaertskompatibel mit Joomla 5; Joomla 6.2.2 benoetigt das
-  Joomla-6-Abwaertskompatibilitaetsplugin nicht.
+- OpenID Connect login with EasyVerein
+- Configurable scopes (e.g. openid profile myself custom)
+- Claim mapping to Joomla user fields
+- Group synchronization by mapping EasyVerein groups to Joomla groups
+- Option to preserve unmanaged Joomla groups
+- Avatar synchronization from the picture claim
+- Frontend module with a login button, greeting and optional avatar
+- Separate backend module for login on the Joomla administrator page
+- Language files for English, German, Italian, French and Spanish
+- Designed for Joomla 6 and backward-compatible with Joomla 5; Joomla 6.2.2
+  does not require the Joomla 6 backward compatibility plugin.
 
-Wichtige Backend-Felder (Komponente -> Optionen):
+Important backend fields (Component -> Options):
 1. OIDC Connection
 - OpenID Configuration URL
 - Client ID
 - Client Secret
-- Redirect URIs fuer Frontend-Login, Backend-Login und Claim-Test. Alle drei
-  angezeigten URIs beim EasyVerein-OIDC-Client registrieren.
+- Redirect URIs for frontend login, backend login and the claim test. Register
+  all three displayed URIs with the EasyVerein OIDC client.
 - Scopes: openid profile myself custom
 
 2. Claim and Group Mapping
 - Claim mapping (JSON)
-  Beispiel fuer Standardfelder:
+  Example for standard fields:
   {
     "username": "username|preferred_username|sub",
     "name": "name|given_name family_name|myself.name",
@@ -50,233 +49,223 @@ Wichtige Backend-Felder (Komponente -> Optionen):
     "nickname": ""
   }
 
-  - Alternativen werden von links nach rechts ausgewertet. Ein nicht leerer
-    Spitzname ueberschreibt den Anzeigenamen.
-  - Mit & lassen sich Claims und in doppelte Anfuehrungszeichen gesetzter fester
-    Text verbinden, z. B. myself.street & " " & myself.address_suffix. Fuer
-    Anfuehrungszeichen bzw. Backslash im Text \" bzw. \\ schreiben (JSON-Syntax).
-    & bindet staerker als |: missing & " " & other | fallback. Fehlen alle Claims
-    eines zusammengesetzten Ausdrucks, wird die Alternative verwendet; ansonsten
-    werden fehlende Teile leer eingefuegt und aeussere Leerzeichen entfernt.
-    Reiner statischer Text wie "Unbekannt" ist ebenfalls moeglich. Ungueltige
-    Formeln liefern keinen Wert. Alte Formeln wie given_name family_name bleiben
-    unterstuetzt. Formeln in der Tabelle direkt bearbeiten und speichern.
-  - Aufteilen: `(myself.address1, " ", 1, R)` liefert bei `Dr. Zuber-Strasse 6B`
-    den Wert `6B`, `(myself.address1, " ", -1, L)` liefert `Dr. Zuber-Strasse`.
-    Syntax: `(Claim-Pfad, "Trennzeichen", Position, Richtung)`; das Trennzeichen
-    ist ein nicht leerer JSON-Text. L/R bezeichnet links/rechts. Eine positive
-    Position (ab 1) liefert das entsprechende Teilstueck von dieser Seite; bei
-    einer negativen Position werden so viele Teilstuecke von der anderen Seite
-    entfernt und der Rest auf der angegebenen Seite zusammen mit seinen
-    Trennzeichen behalten. Ohne Trennzeichen gibt Position 1 den ganzen Wert
-    zurueck; nicht vorhandene Positionen und ein leerer Rest liefern keinen Wert,
-    sodass eine Alternative greifen kann. Position 0 und ungueltige Syntax sind
-    unzulaessig. Ausdruecke koennen mit & und | kombiniert werden.
-  - Eine numerische external_id wird als Joomla-Benutzer-ID interpretiert.
-    EasyVerein-sub und myself.id sind keine Joomla-IDs und duerfen nicht dafuer
-    verwendet werden. Das Feld im Zweifel leer lassen.
-  - Bestehende gespeicherte Mappings werden beim Upgrade nicht ueberschrieben.
-  - Zuordnungen fuer Joomla-Profilfelder und veroeffentlichte Benutzerfelder sind
-    ebenfalls moeglich. Das Joomla-Plugin Benutzer - Profil muss fuer Profilfelder
-    aktiviert sein. Unterstuetzte Custom-Field-Typen: text, textarea, url, integer,
-    list (nur Einfachauswahl) und radio. Bei list/radio den gespeicherten Optionswert
-    liefern, nicht den sichtbaren Text. Nicht unterstuetzte Typen erscheinen nicht.
-    Leere oder ungueltige Werte ueberschreiben bestehende Daten nicht. Zur Speicherung
-    prueft Joomla die Berechtigung core.edit.value des angemeldeten Benutzers.
-    Synchronisierung erfolgt beim Frontend-Login, nicht beim Claim-Test. Fehler
-    werden als Warnung angezeigt; einzelne Schreibvorgaenge sind nicht atomar.
+  - Alternatives are evaluated from left to right. A non-empty nickname
+    overrides the display name.
+  - Use & to join claims and literal text in double quotes, e.g.
+    myself.street & " " & myself.address_suffix. For quotes and backslashes
+    inside literal text, use \" and \\ respectively (JSON syntax).
+    & binds more tightly than |: missing & " " & other | fallback. If all
+    claims in a combined expression are missing, the alternative is used;
+    otherwise, missing parts are empty and outer whitespace is trimmed.
+    Literal text alone, such as "Unbekannt", is also supported. Invalid
+    formulas return no value. Legacy formulas such as given_name family_name
+    remain supported. Edit formulas directly in the table and save.
+  - Splitting: `(myself.address1, " ", 1, R)` returns `6B` for
+    `Dr. Zuber-Strasse 6B`; `(myself.address1, " ", -1, L)` returns
+    `Dr. Zuber-Strasse`. The syntax is
+    `(claim path, "delimiter", position, direction)`; the delimiter is a
+    non-empty JSON string. L/R means left/right. A positive position (starting
+    at 1) returns the corresponding part from that side. A negative position
+    removes that many parts from the opposite side and keeps the remainder on
+    the specified side, including its delimiters. Without a delimiter, position
+    1 returns the entire value; nonexistent positions and an empty remainder
+    return no value, allowing an alternative to be used. Position 0 and invalid
+    syntax are not allowed. Expressions can be combined with & and |.
+  - A numeric external_id is interpreted as a Joomla user ID. EasyVerein sub
+    and myself.id are not Joomla IDs and must not be used for this purpose.
+    If in doubt, leave the field empty.
+  - Existing saved mappings are not overwritten during upgrades.
+  - Mappings for Joomla profile fields and published user fields are also
+    supported. The Joomla User - Profile plugin must be enabled for profile
+    fields. Supported custom field types: text, textarea, url, integer, list
+    (single selection only) and radio. For list/radio, provide the stored option
+    value, not its visible text. Unsupported types are not displayed. Empty or
+    invalid values do not overwrite existing data. Joomla checks the logged-in
+    user's core.edit.value permission before saving. Synchronization occurs at
+    frontend login, not during the claim test. Errors are shown as warnings;
+    individual writes are not atomic.
 
 - Group claim paths
-  Die Dropdowns zeigen Array-Pfade mit numerischen Eintraegen aus dem geladenen
-  Claim-Test, z. B. groups oder myself.member_groups, statt einzelner Claims wie
-  groups.0. Mehrere Pfade koennen hinzugefuegt werden. Bereits gespeicherte Pfade
-  bleiben auch dann erhalten, wenn der Testbenutzer sie nicht enthaelt; nicht
-  benoetigte Pfade koennen entfernt werden. Leere Arrays sind im Test nicht
-  erkennbar. Ohne JavaScript bleibt das Textfeld als Fallback verfuegbar.
+  The dropdowns show paths to arrays with numeric entries from the loaded
+  claim test, e.g. groups or myself.member_groups, rather than individual claims
+  such as groups.0. Multiple paths can be added. Saved paths remain available
+  even if the test user does not contain them; unwanted paths can be removed.
+  Empty arrays cannot be detected in the test. Without JavaScript, the text
+  field remains available as a fallback.
 
-- Group map (visuell; intern JSON)
-  Neue Installationen enthalten keine Gruppenzuordnungen. Jede Organisation
-  muss ihre eigenen EasyVerein-Gruppen und Joomla-Ziele konfigurieren.
-  Beispiel (Gruppennamen und IDs sind nur Platzhalter):
+- Group map (visual editor; stored as JSON)
+  New installations contain no group mappings. Each organization must configure
+  its own EasyVerein groups and Joomla targets.
+  Example (group names and IDs are placeholders):
   {
     "Members": [10],
     "Board": [11]
   }
-  Bereits gespeicherte Zuordnungen bleiben bei einem Upgrade unveraendert. Eine
-  frueher gespeicherte Standardzuordnung muss bei Bedarf manuell entfernt werden.
-  Werte koennen Joomla-Gruppen-IDs oder Gruppennamen sein. Einzelne Werte ohne
-  Liste werden ebenfalls akzeptiert und beim Speichern im Editor in Listen
-  umgewandelt. Andere ungueltige Strukturen muessen im JSON korrigiert werden;
-  der Editor behaelt sie unveraendert. Ein ungueltiges Mapping verhindert den
-  Login weiterhin, damit Gruppenrechte nicht versehentlich falsch gesetzt werden.
+  Existing saved mappings remain unchanged during upgrades. A previously saved
+  default mapping must be removed manually if necessary. Values may be Joomla
+  group IDs or group names. Single values without a list are also accepted and
+  converted to lists when saved in the editor. Other invalid structures must be
+  corrected in the JSON; the editor preserves them unchanged. An invalid mapping
+  still prevents login to avoid accidentally assigning incorrect group permissions.
 
-- Verwaltete Joomla-Gruppen ergeben sich ausschliesslich aus den Zielen aller
-  Gruppenzuordnungen. Mehrere EasyVerein-Gruppen koennen dieselbe Joomla-Gruppe
-  zuweisen. Zuvor manuell ausgewaehlte managed_group_ids werden ignoriert. Vor dem
-  ersten Login nach dem Upgrade Zuordnungen und Gruppenerhalt pruefen!
+- Managed Joomla groups are determined solely by the targets of all group
+  mappings. Multiple EasyVerein groups can assign the same Joomla group.
+  Previously selected managed_group_ids are ignored. Check mappings and group
+  preservation before the first login after upgrading!
 
 - Keep unmanaged Joomla groups
-  Wenn aktiv, bleiben lokale Joomla-Gruppen erhalten, die nicht im managed Set sind.
-  Bei Nein werden nicht verwaltete Gruppen ebenfalls entfernt. Wuerde keine Gruppe
-  uebrig bleiben, wird als Fallback die Joomla-Gruppe mit ID 2 zugewiesen.
+  When enabled, local Joomla groups outside the managed set are preserved.
+  When disabled, unmanaged groups are also removed. If no group would remain,
+  the Joomla group with ID 2 is assigned as a fallback.
 
 3. Profile Sync
 - Sync avatar image
-- Avatar directory (Standard: images/easyverein-avatars)
+- Avatar directory (default: images/easyverein-avatars)
 - Default groups for new users
 
-Entwicklung und Build:
-- Benoetigt werden PHP 8.1 oder neuer mit den Erweiterungen `zip` und
-  `simplexml`; fuer die JavaScript-Tests wird Node.js benoetigt.
-- `bash build/build_package.sh` erstellt
+Development and build:
+- PHP 8.1 or later with the `zip` and `simplexml` extensions is required.
+  Node.js is required for the JavaScript tests.
+- `bash build/build_package.sh` creates
   `build/dist/pkg_easyverein_oidc-<Version>-SNAPSHOT.zip`.
-- Die Basisversion steht ausschliesslich in `VERSION`. Fuer die naechste Version
-  diese Datei aendern und committen. Beim Build wird sie in alle fuenf Manifeste
-  der ZIP-Datei geschrieben; die Quell-Manifeste dienen als Vorlagen und werden
-  dabei nicht veraendert.
-- Fuer lokale Release-Builds: `bash build/build_package.sh 1.0.0` oder
-  `bash build/build_package.sh 1.0.0-rc.1`. Die Basisversion muss jeweils mit
-  `VERSION` uebereinstimmen.
-- Tests ausfuehren:
-  `for file in tests/*_test.php; do php "$file" || exit 1; done` und
+- The base version is specified exclusively in `VERSION`. Change and commit
+  that file for the next version. The build writes it into all five manifests
+  in the ZIP; the source manifests are templates and are not changed.
+- For local release builds: `bash build/build_package.sh 1.0.1` or
+  `bash build/build_package.sh 1.0.1-rc.1`. The base version must match `VERSION`.
+- Run tests:
+  `for file in tests/*_test.php; do php "$file" || exit 1; done` and
   `sh tests/run_group_fields.sh`.
-- Generierte Dateien unter `build/dist/` werden nicht eingecheckt. Lokal bereits
-  vorhandene Pakete und die Git-Historie bleiben erhalten.
+- Generated files under `build/dist/` are not committed. Existing local packages
+  and Git history are preserved.
 
 GitHub Actions:
-- Pushes auf Feature-Branches und Pull Requests durchlaufen zuerst Syntaxpruefungen
-  und danach die PHP- und JavaScript-Tests; sie veroeffentlichen nichts. Die Tests
-  verwenden PHP 8.1, 8.3, 8.4, 8.5 und 8.6 und ersetzen keinen Test in Joomla selbst.
-- Ein erfolgreicher Push auf `pre-release/**`, z. B. `pre-release/staging`,
-  erstellt ein GitHub-Prerelease mit ZIP und einem automatisch nummerierten Tag,
-  z. B. `v1.0.0-rc.42`. Die Nummer ist die GitHub-Actions-Laufnummer.
-- Ein erfolgreicher Push auf `master` erstellt ein regulaeres Release mit ZIP und
-  dem Tag zur Basisversion, z. B. `v1.0.0`. Vor jedem solchen Push muss `VERSION`
-  erhoeht werden: Ein bereits vorhandenes Tag fuehrt zu einem Fehler und wird nicht
-  veraendert. Manuell gepushte Tags loesen keine Veroeffentlichung aus.
-- Der Release-Job erstellt das Tag fuer den getesteten Commit und benoetigt dafuer
-  sowie fuer das Release `contents: write`. GitHub Actions muss im Repository
-  schreiben duerfen; gegebenenfalls muessen Tag-Regeln den Actions-Token zulassen.
-  Falls das Tag erstellt wird, das Release aber fehlschlaegt, muss der Zustand vor
-  einem erneuten Lauf manuell geprueft werden.
-- Das Anlegen des GitHub-Repositories und der erstmalige Push erfolgen separat.
+- Pushes to feature branches and pull requests first run syntax checks, then
+  PHP and JavaScript tests; they do not publish anything. The tests use PHP
+  8.1, 8.3, 8.4, 8.5 and 8.6 and do not replace testing in Joomla itself.
+- A successful push to `pre-release/**`, e.g. `pre-release/staging`, creates a
+  GitHub prerelease with a ZIP and an automatically numbered tag, e.g.
+  `v1.0.0-rc.42`. The number is the GitHub Actions run number.
+- A successful push to `master` creates a stable release with a ZIP and the
+  base-version tag, e.g. `v1.0.0`. Before each such push, `VERSION` must be
+  increased: an existing tag causes an error and is not modified. Manually
+  pushed tags do not trigger publication.
+- The release job creates the tag for the tested commit and requires
+  `contents: write` for both the tag and the release. GitHub Actions must have
+  write access to the repository; tag rules may need to allow the Actions token.
+  If the tag is created but the release fails, inspect the state manually
+  before retrying.
+- Creating the GitHub repository and the initial push are separate steps.
 
-## Mitwirken
+## Contributing
 
-### Entwicklungsumgebung
+### Development environment
 
-1. Repository klonen und in das Verzeichnis wechseln:
+1. Clone the repository and enter its directory:
    ```sh
    git clone REPOSITORY_URL
    cd easyverein-oidc-package
    ```
-2. Git, Bash, Node.js und PHP ab 8.1 installieren. Die Build- und Testumgebung
-   benoetigt PHP-Erweiterungen `zip`, `simplexml`, `dom`, `curl` und `openssl`.
-   Fuer einen vollstaendigen Funktionstest eine separate Joomla-5- bzw.
-   Joomla-6-Testinstallation und bei Bedarf einen EasyVerein-Testclient verwenden.
-   Joomla 6 benoetigt PHP ab 8.3.
-3. Einen Feature-Branch vom aktuellen `master` erstellen:
+2. Install Git, Bash, Node.js and PHP 8.1 or later. The build and test
+   environment requires the PHP extensions `zip`, `simplexml`, `dom`, `curl`
+   and `openssl`. For full functional testing, use a separate Joomla 5 or
+   Joomla 6 test installation and an EasyVerein test client if needed.
+   Joomla 6 requires PHP 8.3 or later.
+3. Create a feature branch from the current `master`:
    ```sh
    git switch master
    git pull --ff-only
    git switch -c feature/kurze-beschreibung
    ```
-   Bei einem Fork zeigt `origin` auf den eigenen Fork; den Branch mit dem
-   aktuellen `master` des Projekt-Repositories synchron halten.
+   In a fork, `origin` points to your fork; keep the branch synchronized with
+   the project repository's current `master`.
 
-### Branches und Pull Requests
+### Branches and pull requests
 
-- Aenderungen in kurzlebigen `feature/`-Branches entwickeln und als Pull Request
-  gegen `master` einreichen. Beschreibe Zweck, Benutzerwirkung und ausgefuehrte
-  Tests; verweise bei Bedarf auf das zugehoerige Issue.
-- `pre-release/**` ist fuer gezielte Vorabveroeffentlichungen vorgesehen: Jeder
-  erfolgreiche Push auf einen solchen Branch erstellt ein oeffentliches
-  GitHub-Prerelease im jeweiligen Repository. Keine experimentellen Daten oder
-  Secrets dorthin pushen.
-- Ein Push auf `master`, auch ein Merge, erstellt nach erfolgreicher CI ein
-  stabiles Release. Dafuer muss `VERSION` eine noch nicht veroeffentlichte
-  Basisversion enthalten. Ein bereits vorhandenes Tag laesst den Release-Job
-  fehlschlagen. Tags werden von CI erstellt und nicht manuell als
-  Veroeffentlichungsausloeser gepusht.
-- Pull Requests erst nach erfolgreichen CI-Pruefungen und fachlicher Durchsicht
-  zusammenfuehren. Ein Branch-Schutz mit verpflichtenden Checks und Review muss
-  in den GitHub-Repository-Einstellungen eingerichtet werden; die Workflow-Datei
-  allein erzwingt diese Regeln nicht.
+- Develop changes in short-lived `feature/` branches and submit pull requests
+  against `master`. Describe the purpose, user impact and tests run; link the
+  relevant issue when applicable.
+- `pre-release/**` is intended for targeted prereleases: every successful push
+  to such a branch creates a public GitHub prerelease in that repository. Do not
+  push experimental data or secrets there.
+- A push to `master`, including a merge, creates a stable release after CI
+  succeeds. `VERSION` must contain an unpublished base version. An existing tag
+  causes the release job to fail. Tags are created by CI, not pushed manually to
+  trigger publication.
+- Merge pull requests only after CI passes and the changes have been reviewed.
+  Branch protection with required checks and review must be configured in the
+  GitHub repository settings; the workflow file alone does not enforce these rules.
 
-### Anforderungen an Aenderungen
+### Change requirements
 
-- Kleine, nachvollziehbare Aenderungen einreichen; bestehendes Verhalten und
-  gespeicherte Konfigurationen bei Upgrades erhalten. Neue oder behobene
-  Funktionalitaet mit gezielten Tests und bei Bedarf Dokumentation abdecken.
-- Joomla 5 und 6 sowie die PHP-Versionen der CI beruecksichtigen. Bei
-  Installations-, Upgrade-, Login- oder Gruppenaenderungen das gebaute Paket
-  zusaetzlich in isolierten Joomla-Testinstallationen pruefen.
-- Benutzertexte ueber Joomla-Sprachschluessel bereitstellen und die vorhandenen
-  englischen Sprachdateien als Quelle und die Uebersetzungen sowie
-  Manifest-Eintraege konsistent halten.
-- Keine Zugangsdaten, Tokens, persoenlichen Daten, produktiven Claims,
-  organisationsspezifischen Gruppenzuordnungen oder generierten Dateien aus
-  `build/dist/` committen. Beispiele muessen als solche erkennbar sein.
-- Es ist derzeit keine Lizenzdatei hinterlegt. Vor externen Beitraegen und
-  Weiterverwendung muessen die Lizenzbedingungen mit dem Maintainer geklaert
-  werden.
+- Submit small, understandable changes; preserve existing behavior and saved
+  configuration during upgrades. Cover new or fixed behavior with focused tests
+  and documentation where appropriate.
+- Support Joomla 5 and 6 and the PHP versions in CI. For installation, upgrade,
+  login or group changes, also test the built package in isolated Joomla test
+  installations.
+- Provide user-facing text through Joomla language keys. Keep the existing
+  English source files, translations and manifest entries consistent.
+- Do not commit credentials, tokens, personal data, production claims,
+  organization-specific group mappings or generated files from `build/dist/`.
+  Make examples clearly identifiable as such.
+- No license file is currently provided. Clarify the licensing terms with the
+  maintainer before contributing externally or reusing the project.
 
-### Automatische Uebersetzungen mit DeepL
+### Automatic translations with DeepL
 
-Fuer Beitraege setzen wir die automatische Uebersetzung und den installierten
-pre-commit-Hook voraus. Jede beitragende Person benoetigt dafuer einen eigenen
-DeepL-API-Schluessel. Diesen auf der
-[DeepL-Entwicklerseite](https://www.deepl.com/de/developers) durch Registrierung
-und anschliessend in der DeepL-Konsole erstellen bzw. abrufen.
+Contributions require automatic translation and the installed pre-commit hook.
+Each contributor needs their own DeepL API key. Register on the
+[DeepL developer page](https://www.deepl.com/de/developers), then create or
+retrieve the key in the DeepL console.
 
-Der Tarif **DeepL API Developer** ist kostenlos und umfasst aktuell insgesamt
-1.000.000 zu uebersetzende Zeichen; dieses Kontingent wird nicht monatlich
-erneuert. Der fruehere Tarif **DeepL API Free** ist fuer neue Abonnements nicht
-mehr verfuegbar. Preise, Kontingente und Bedingungen koennen sich aendern;
-massgeblich ist die [DeepL-Uebersicht der API-Pakete](https://support.deepl.com/hc/de/articles/360021200939-DeepL-API-Pakete).
+The **DeepL API Developer** plan is free and currently includes a total of
+1,000,000 characters for translation; this allowance does not renew monthly.
+The former **DeepL API Free** plan is no longer available for new subscriptions.
+Prices, allowances and terms may change; refer to the
+[DeepL API plans overview](https://support.deepl.com/hc/de/articles/360021200939-DeepL-API-Pakete)
+for the authoritative information.
 
-Der lokale pre-commit-Hook uebersetzt neue und geaenderte englische Joomla-Texte
-nach Deutsch, Italienisch, Franzoesisch und Spanisch. Er laeuft bei Commits mit
-Sprachdatei-Aenderungen; technisch wird nur dann ein API-Schluessel gebraucht,
-wenn neue oder geaenderte Texte uebersetzt werden muessen.
-Englisch bleibt die Quelle. Bei der ersten Ausfuehrung bleiben vorhandene
-deutsche Uebersetzungen erhalten; fehlende Sprachdateien und ihre
-Manifest-Eintraege werden erzeugt, falls sie noch fehlen.
+The local pre-commit hook translates new and changed English Joomla texts into
+German, Italian, French and Spanish. It runs on commits containing language-file
+changes; an API key is technically needed only when new or changed texts require
+translation. English remains the source. On the first run, existing German
+translations are preserved; missing language files and their manifest entries
+are generated if necessary.
 
-1. `pre-commit` installieren (z. B. mit `pipx install pre-commit`) und im
-   Repository `pre-commit install` ausfuehren.
-2. Den eigenen DeepL-API-Schluessel in der aktuellen Shell setzen, ohne ihn in
-   eine Datei oder die Shell-History zu schreiben:
+1. Install `pre-commit` (e.g. with `pipx install pre-commit`) and run
+   `pre-commit install` in the repository.
+2. Set your DeepL API key in the current shell without writing it to a file or
+   shell history:
    ```sh
    read -s DEEPL_API_KEY
    export DEEPL_API_KEY
    ```
-   Nach dem ersten Befehl den Schluessel eingeben und Enter druecken. Es kann
-   derselbe Schluessel wie in LarpManager verwendet werden; er wird nicht aus
-   dessen Konfiguration kopiert. Ein neuer Terminal-Prozess benoetigt ihn erneut.
-3. Initial oder zur manuellen Pruefung ausfuehren:
+   After the first command, enter the key and press Enter. You may use the same
+   key as in LarpManager; it is not copied from its configuration. A new
+   terminal process needs the key again.
+3. Run initially or for a manual check:
    ```sh
    pre-commit run translate --all-files
    ```
-4. Generierte Sprachdateien, Manifest-Eintraege und `.translation-sources.json`
-   pruefen und gemeinsam mit der englischen Quelle stagen. Wenn der Hook etwas
-   aendert, stoppt er den Commit absichtlich; danach erneut committen.
+4. Review the generated language files, manifest entries and
+   `.translation-sources.json`, and stage them with the English source. If the
+   hook changes files, it intentionally stops the commit; commit again afterward.
 
-Nur neu hinzugefuegte oder seit dem letzten Lauf geaenderte Quelltexte werden
-uebersetzt. Eine Aenderung am englischen Text ueberschreibt die zugehoerige
-Uebersetzung; manuelle Korrekturen bleiben sonst erhalten. Die eingecheckte
-`.translation-sources.json` speichert dafuer nur Pruefsummen der Quelltexte,
-keine Zugangsdaten. Uebersetzungen und erhaltene Platzhalter fachlich pruefen.
+Only source texts added or changed since the last run are translated. Changing
+an English text overwrites its corresponding translation; manual corrections are
+otherwise preserved. The committed `.translation-sources.json` stores only
+checksums of the source texts, not credentials. Review translations and preserved
+placeholders for correctness.
 
-Der Hook uebertraegt die zu uebersetzenden englischen Sprachtexte an DeepL;
-deshalb duerfen Sprachdateien keine Secrets oder persoenlichen Daten enthalten.
-Die Nutzung kann Kosten verursachen. PHP mit `curl`, `dom` und `simplexml` ist
-erforderlich. Die automatisierten Tests verwenden einen simulierten Dienst und
-benoetigen weder einen Schluessel noch Netzwerkzugriff.
+The hook sends English language texts requiring translation to DeepL; language
+files must therefore not contain secrets or personal data. Usage may incur
+charges. PHP with `curl`, `dom` and `simplexml` is required. Automated tests use
+a simulated service and need neither a key nor network access.
 
-### Lokale Pruefungen vor dem Pull Request
+### Local checks before a pull request
 
-Im Repository-Verzeichnis ausfuehren:
+Run from the repository directory:
 
 ```sh
 find . -path './.git' -prune -o -path './build/dist' -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
@@ -289,99 +278,95 @@ sh tests/run_group_fields.sh
 bash build/build_package.sh
 ```
 
-GitHub Actions wiederholt die Syntaxpruefungen und Tests mit der dokumentierten
-PHP-Matrix. Die automatisierten Tests verwenden Testdoubles und ersetzen keine
-Installation oder einen echten EasyVerein-Anmeldetest.
+GitHub Actions repeats the syntax checks and tests with the documented PHP
+matrix. The automated tests use test doubles and do not replace an installation
+or a real EasyVerein login test.
 
-### Weitere empfohlene Qualitaetssicherung
+### Further recommended quality assurance
 
-- Branch-Schutz und verpflichtendes Review auf GitHub aktivieren.
-- Joomla-5- und Joomla-6-Installations- und Upgrade-Tests in CI automatisieren,
-  einschliesslich Gruppen-Erhalt und Backend-Zugang.
-- End-to-End-Tests mit einem isolierten OIDC-Testanbieter und Browser-Tests fuer
-  Frontend, Administratorbereich und Gruppen-Mapping ergaenzen.
-- Statische PHP-Analyse, einen abgestimmten Code-Style-Check und automatisierte
-  Dependency-Updates einfuehren; Versionsmatrix und Pruefungen aktuell halten.
-- Sprachdateien auf vollstaendige Schluessel und Platzhalter pruefen und
-  Uebersetzungen fachlich gegenlesen.
+- Enable branch protection and required review on GitHub.
+- Automate Joomla 5 and Joomla 6 installation and upgrade tests in CI, including
+  group preservation and backend access.
+- Add end-to-end tests with an isolated OIDC test provider and browser tests for
+  the frontend, administrator area and group mapping.
+- Introduce static PHP analysis, an agreed code-style check and automated
+  dependency updates; keep the version matrix and checks current.
+- Check language files for complete keys and placeholders and review the
+  translations for accuracy.
 
 Installation in Joomla:
-- Erweiterungen -> Installieren -> Paket-ZIP hochladen
+- Extensions -> Install -> upload the package ZIP
 
-### Anmeldung einrichten
+### Set up login
 
-Eine Kurzanleitung steht auch unter Komponenten -> EasyVerein OIDC -> Optionen
-im Reiter "Einrichtung". Frontend- und Backend-Anmeldung koennen unabhaengig
-voneinander eingerichtet werden.
+A quick guide is also available under Components -> EasyVerein OIDC -> Options
+on the "Setup" tab. Frontend and backend login can be configured independently.
 
-1. Unter Komponenten -> EasyVerein OIDC -> Optionen -> OIDC Verbindung die
-   OpenID-Configuration-URL, Client-ID und das Client-Secret eintragen. Die drei
-   angezeigten Redirect-URIs fuer Frontend, Backend und Claim-Test exakt beim
-   EasyVerein-OIDC-Client registrieren und speichern. Die Anzeige beruecksichtigt
-   Unterverzeichnisse und gegebenenfalls eine aeltere gespeicherte Frontend-URI.
-2. Unter Claim- und Gruppen-Mapping "Bei EasyVerein anmelden und Claims laden"
-   waehlen und das Claim-Mapping pruefen. Fuer eine Gruppen-Zuordnung den
-   passenden Gruppen-Claim-Pfad auswaehlen und unter "EasyVerein-Gruppen zu
-   Joomla-Gruppen" die gewuenschten Zuordnungen anlegen. "Nicht verwaltete
-   Joomla-Gruppen behalten" aktivieren, damit lokale Gruppen, die kein Ziel einer
-   Zuordnung sind, erhalten bleiben. Unter Profil-Synchronisierung die
-   Standardgruppen fuer neue Benutzer pruefen und speichern.
-3. Unter System -> Plugins "Authentifizierung - EasyVerein OIDC" und
-   "Benutzer - Joomla" aktivieren.
-4. **Frontend, optional:** Unter System -> Site-Module ein Modul "EasyVerein OIDC
-   Login" erstellen. Auf einer Position des Frontend-Templates veroeffentlichen,
-   den gewuenschten Menuepunkten zuweisen und fuer Gaeste und angemeldete Benutzer
-   zugaenglich machen. Button, Begruessung und Avatar lassen sich im Modul
-   konfigurieren.
-5. **Backend, optional:** Eine EasyVerein-Gruppe einer Joomla-Gruppe mit dem
-   globalen Recht `core.login.admin` oder `core.admin` zuordnen. Unter System ->
-   Administrator-Module ein Modul "EasyVerein OIDC Backend-Anmeldung" erstellen,
-   auf Position `login` veroeffentlichen und fuer Gaeste zugaenglich machen.
-   Beschriftung, Farben, Form, Schriftart und Schriftgroesse des Buttons lassen
-   sich im Modul einstellen. Fuer reinen Backend-Login ist kein Frontend-Modul noetig.
-6. Jede eingerichtete Anmeldung mit dem jeweiligen EasyVerein-Button testen.
-   Das normale Joomla-Administrator-Anmeldeformular bleibt verfuegbar. Nur eine
-   aktuell passende Gruppen-Zuordnung berechtigt zum EasyVerein-Backend-Login;
-   lokal erhaltene Gruppen allein reichen nicht. Joomla prueft die effektiven
-   Benutzerrechte anschliessend zusaetzlich. Ohne passende Backend-Gruppe wird
-   beim Backend-Login kein Benutzer synchronisiert.
+1. Under Components -> EasyVerein OIDC -> Options -> OIDC Connection, enter the
+   OpenID Configuration URL, Client ID and Client Secret. Register the three
+   displayed redirect URIs for frontend, backend and claim test exactly as shown
+   with the EasyVerein OIDC client, and save. The display accounts for
+   subdirectories and any previously saved frontend URI.
+2. Under Claim and Group Mapping, select "Sign in with EasyVerein and load
+   claims" and review the claim mapping. To map groups, select the appropriate
+   group claim path and create the desired mappings under "EasyVerein to Joomla
+   group mapping". Enable "Keep unmanaged Joomla groups" to preserve local
+   groups that are not mapping targets. Under Profile Sync, review the default
+   groups for new users and save.
+3. Under System -> Plugins, enable "Authentication - EasyVerein OIDC" and
+   "User - Joomla".
+4. **Frontend, optional:** Under System -> Site Modules, create an "EasyVerein
+   OIDC Login" module. Publish it in a frontend template position, assign it to
+   the desired menu items and make it accessible to guests and logged-in users.
+   The button, greeting and avatar can be configured in the module.
+5. **Backend, optional:** Map an EasyVerein group to a Joomla group with the
+   global `core.login.admin` or `core.admin` permission. Under System ->
+   Administrator Modules, create an "EasyVerein OIDC administrator login"
+   module, publish it in the `login` position and make it accessible to guests.
+   Configure the button label, colors, shape, font and font size in the module.
+   A frontend module is not needed for backend-only login.
+6. Test each configured login using its EasyVerein button. The normal Joomla
+   administrator login form remains available. Only a currently matching group
+   mapping authorizes EasyVerein backend login; locally preserved groups alone
+   are not sufficient. Joomla also checks the user's effective permissions.
+   Without a matching backend group, no user is synchronized during backend login.
 
-Weitere Hinweise:
-- Die bisherige automatische Kontozuordnung per Joomla-ID, Benutzername oder E-Mail
-  gilt auch im Backend. Ein verknuepftes Konto behaelt gegebenenfalls weitere lokale
-  Rechte, einschliesslich Super-User-Rechten. Verlaesslichkeit und Eindeutigkeit der
-  Claims, bestehende Konten und Gruppenerhalt vor der Freischaltung sorgfaeltig pruefen.
-  Einen unabhaengigen lokalen Joomla-Administrator als Notfallzugang behalten.
-- Backend-Login synchronisiert Benutzer, Gruppen und optional Avatar; Profil- und
-  Custom-Field-Synchronisierung erfolgt weiterhin nur beim Frontend-Login. Der
-  regulaere Joomla-Logout beendet die Backend-Sitzung, nicht die EasyVerein-Sitzung.
-- Vor einem Upgrade die Joomla-Datenbank sichern. Die Migration uebernimmt verschachtelte
-  Einstellungen nur, wenn der entsprechende flache Wert fehlt oder leer ist; bei
-  Konflikten bleibt der vorhandene flache Wert aktiv. Anschliessend die Optionen pruefen.
-- Der Claim-Test verwendet gespeicherte Komponentenoptionen. Ungespeicherte Aenderungen
-  gehen beim Starten des Test-Logins verloren.
-- In frueheren Entwicklungsstaenden begrenzte Joomla das Client-Secret-Feld auf
-  99 Zeichen. Nach dem Upgrade ein laengeres Secret erneut vollstaendig eintragen
-  und speichern; ein zuvor gekuerzt gespeicherter Wert wird nicht wiederhergestellt.
-- Frontend und Claim-Test nutzen PKCE S256 und die gespeicherte Tokenendpoint-
-  Authentifizierungsmethode. EasyVerein unterstuetzt client_secret_post und
-  client_secret_basic; die zum Client passende Methode waehlen, speichern und fuer
-  jeden Versuch eine neue Anmeldung starten. Bei invalid_client Client-ID, Secret
-  und die Client-Einstellungen bei EasyVerein pruefen, ohne das Secret weiterzugeben.
-- Wenn nach erfolgreicher Anmeldung die Warnung zur Profil-Synchronisierung erscheint,
-  den Eintrag `com_easyverein_oidc profile sync failed` im PHP-Fehlerprotokoll des
-  Webservers pruefen. Fuer Joomla-Profilfelder muss das Plugin Benutzer - Profil
-  aktiviert sein; bei Benutzerfeldern zusaetzlich Feldstatus und Rechte pruefen.
-  Keine Claim-Werte, Zugangsdaten oder Tokens aus Logs weitergeben.
-- Ein neuer Claim-Test entfernt zuvor zwischengespeicherte Claim-Werte, auch wenn der
-  neue Test fehlschlaegt. Claim-Werte und Tokens nicht zur Fehlersuche weitergeben.
-- Wenn EasyVerein im ID-Token einen befuellten custom-Claim liefert und UserInfo
-  denselben Claim als leere Zeichenfolge zurueckgibt, bleibt der ID-Token-Wert
-  beim Zusammenfuehren erhalten. Andere UserInfo-Werte behalten Vorrang.
-- Bestehende Benutzer werden anhand des konfigurierten externen ID-Claims, Benutzernamens
-  oder der E-Mail zugeordnet. Claim-Vertrauenswuerdigkeit und Berechtigungen vor Einsatz
-  pruefen; gesperrte Joomla-Benutzer werden nicht automatisch entsperrt.
+Additional notes:
+- Automatic account matching by Joomla ID, username or email also applies to the
+  backend. A linked account may retain additional local permissions, including
+  super user rights. Carefully review claim reliability and uniqueness, existing
+  accounts and group preservation before enabling access. Keep an independent
+  local Joomla administrator as an emergency account.
+- Backend login synchronizes users, groups and optionally avatars; profile and
+  custom-field synchronization still takes place only at frontend login. Normal
+  Joomla logout ends the backend session, not the EasyVerein session.
+- Back up the Joomla database before upgrading. The migration copies nested
+  settings only when the corresponding flat value is missing or empty; in a
+  conflict, the existing flat value remains active. Check the options afterward.
+- The claim test uses saved component options. Unsaved changes are lost when
+  starting the test login.
+- In earlier development versions, Joomla limited the client secret field to
+  99 characters. After upgrading, re-enter and save any longer secret in full;
+  a previously truncated value cannot be recovered.
+- Frontend login and the claim test use PKCE S256 and the saved token endpoint
+  authentication method. EasyVerein supports client_secret_post and
+  client_secret_basic; select the method matching the client, save and start a
+  new login for each attempt. For invalid_client, check the client ID, secret
+  and EasyVerein client settings without disclosing the secret.
+- If a profile synchronization warning appears after successful login, check
+  the `com_easyverein_oidc profile sync failed` entry in the web server's PHP
+  error log. The User - Profile plugin must be enabled for Joomla profile
+  fields; for user fields, also check field status and permissions. Do not share
+  claim values, credentials or tokens from logs.
+- A new claim test removes previously cached claim values, even if the new test
+  fails. Do not share claim values or tokens for troubleshooting.
+- If EasyVerein supplies a populated custom claim in the ID token and UserInfo
+  returns the same claim as an empty string, the ID token value is retained
+  during the merge. Other UserInfo values take precedence.
+- Existing users are matched by the configured external ID claim, username or
+  email. Check claim trustworthiness and permissions before use; blocked Joomla
+  users are not automatically unblocked.
 
-Sicherheit:
-- Das Modul/Komponente umgeht keine Fremdlizenzen.
-- Tokens werden nur fuer den OIDC-Flow genutzt und nicht im Klartext ausgegeben.
+Security:
+- The module/component does not bypass third-party licenses.
+- Tokens are used only for the OIDC flow and are not displayed in plain text.
